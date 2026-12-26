@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE base SYSTEM "http://www.4d.com/dtd/2007/base.dtd" >
+<base name="ReMatter" uuid="B0000000000000000000000000000001" collation_locale="en-gb">
+  <schema name="DEFAULT_SCHEMA"/>
+  <table name="Material" uuid="A0010000000000000000000000000000" id="1">
+    <field name="ID" uuid="F0010001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="code" uuid="F0010002000000000000000000000000" type="10" limiting_length="16" id="2"/>
+    <field name="name" uuid="F0010003000000000000000000000000" type="10" limiting_length="120" id="3"/>
+    <field name="category" uuid="F0010004000000000000000000000000" type="10" limiting_length="32" id="4"/>
+    <primary_key field_name="ID" field_uuid="F0010001000000000000000000000000"/>
+  </table>
+  <table name="EmissionFactor" uuid="A0020000000000000000000000000000" id="2">
+    <field name="ID" uuid="F0020001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="kgCO2ePerTonne" uuid="F0020002000000000000000000000000" type="6" id="2"/>
+    <field name="sourceName" uuid="F0020003000000000000000000000000" type="10" limiting_length="200" id="3"/>
+    <field name="sourceVersion" uuid="F0020004000000000000000000000000" type="10" limiting_length="40" id="4"/>
+    <field name="validFrom" uuid="F0020005000000000000000000000000" type="8" id="5"/>
+    <field name="note" uuid="F0020006000000000000000000000000" type="14" id="6"/>
+    <field name="materialID" uuid="F0020007000000000000000000000000" type="4" id="7"/>
+    <primary_key field_name="ID" field_uuid="F0020001000000000000000000000000"/>
+  </table>
+  <table name="Project" uuid="A0030000000000000000000000000000" id="3">
+    <field name="ID" uuid="F0030001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="code" uuid="F0030002000000000000000000000000" type="10" limiting_length="16" id="2"/>
+    <field name="name" uuid="F0030003000000000000000000000000" type="10" limiting_length="120" id="3"/>
+    <field name="siteCity" uuid="F0030004000000000000000000000000" type="10" limiting_length="80" id="4"/>
+    <field name="latitude" uuid="F0030005000000000000000000000000" type="6" id="5"/>
+    <field name="longitude" uuid="F0030006000000000000000000000000" type="6" id="6"/>
+    <field name="status" uuid="F0030007000000000000000000000000" type="10" limiting_length="16" id="7"/>
+    <field name="startDate" uuid="F0030008000000000000000000000000" type="8" id="8"/>
+    <field name="weatherCheckedAt" uuid="F0030009000000000000000000000000" type="10" limiting_length="32" id="9"/>
+    <primary_key field_name="ID" field_uuid="F0030001000000000000000000000000"/>
+  </table>
+  <table name="Lot" uuid="A0040000000000000000000000000000" id="4">
+    <field name="ID" uuid="F0040001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="lotNumber" uuid="F0040002000000000000000000000000" type="10" limiting_length="20" id="2"/>
+    <field name="projectID" uuid="F0040003000000000000000000000000" type="4" id="3"/>
+    <field name="materialID" uuid="F0040004000000000000000000000000" type="4" id="4"/>
+    <field name="emissionFactorID" uuid="F0040005000000000000000000000000" type="4" id="5"/>
+    <field name="quantityTonnes" uuid="F0040006000000000000000000000000" type="6" id="6"/>
+    <field name="grade" uuid="F0040007000000000000000000000000" type="10" limiting_length="2" id="7"/>
+    <field name="status" uuid="F0040008000000000000000000000000" type="10" limiting_length="16" id="8"/>
+    <field name="bay" uuid="F0040009000000000000000000000000" type="10" limiting_length="12" id="9"/>
+    <field name="recoveredOn" uuid="F0040010000000000000000000000000" type="8" id="10"/>
+    <field name="notes" uuid="F0040011000000000000000000000000" type="14" id="11"/>
+    <primary_key field_name="ID" field_uuid="F0040001000000000000000000000000"/>
+  </table>
+  <table name="Buyer" uuid="A0050000000000000000000000000000" id="5">
+    <field name="ID" uuid="F0050001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="code" uuid="F0050002000000000000000000000000" type="10" limiting_length="16" id="2"/>
+    <field name="name" uuid="F0050003000000000000000000000000" type="10" limiting_length="120" id="3"/>
+    <field name="city" uuid="F0050004000000000000000000000000" type="10" limiting_length="80" id="4"/>
+    <field name="kind" uuid="F0050005000000000000000000000000" type="10" limiting_length="24" id="5"/>
+    <primary_key field_name="ID" field_uuid="F0050001000000000000000000000000"/>
+  </table>
+  <table name="Reservation" uuid="A0060000000000000000000000000000" id="6">
+    <field name="ID" uuid="F0060001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="reference" uuid="F0060002000000000000000000000000" type="10" limiting_length="20" id="2"/>
+    <field name="lotID" uuid="F0060003000000000000000000000000" type="4" id="3"/>
+    <field name="buyerID" uuid="F0060004000000000000000000000000" type="4" id="4"/>
+    <field name="quantityTonnes" uuid="F0060005000000000000000000000000" type="6" id="5"/>
+    <field name="status" uuid="F0060006000000000000000000000000" type="10" limiting_length="16" id="6"/>
+    <field name="createdOn" uuid="F0060007000000000000000000000000" type="8" id="7"/>
+    <field name="dispatchedOn" uuid="F0060008000000000000000000000000" type="8" id="8"/>
+    <field name="notes" uuid="F0060009000000000000000000000000" type="14" id="9"/>
+    <field name="requestKey" uuid="F0060010000000000000000000000000" type="10" limiting_length="40" id="10"/>
+    <primary_key field_name="ID" field_uuid="F0060001000000000000000000000000"/>
+  </table>
+  <table name="Passport" uuid="A0070000000000000000000000000000" id="7">
+    <field name="ID" uuid="F0070001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="passportNumber" uuid="F0070002000000000000000000000000" type="10" limiting_length="24" id="2"/>
+    <field name="reservationID" uuid="F0070003000000000000000000000000" type="4" id="3"/>
+    <field name="issuedOn" uuid="F0070004000000000000000000000000" type="8" id="4"/>
+    <field name="revision" uuid="F0070005000000000000000000000000" type="4" id="5"/>
+    <field name="snapshotJSON" uuid="F0070006000000000000000000000000" type="14" id="6"/>
+    <primary_key field_name="ID" field_uuid="F0070001000000000000000000000000"/>
+  </table>
+  <table name="ExternalSnapshot" uuid="A0080000000000000000000000000000" id="8">
+    <field name="ID" uuid="F0080001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="provider" uuid="F0080002000000000000000000000000" type="10" limiting_length="32" id="2"/>
+    <field name="subjectKey" uuid="F0080003000000000000000000000000" type="10" limiting_length="80" id="3"/>
+    <field name="retrievedAt" uuid="F0080004000000000000000000000000" type="10" limiting_length="32" id="4"/>
+    <field name="status" uuid="F0080005000000000000000000000000" type="10" limiting_length="16" id="5"/>
+    <field name="summaryJSON" uuid="F0080006000000000000000000000000" type="14" id="6"/>
+    <field name="sourceURL" uuid="F0080007000000000000000000000000" type="10" limiting_length="200" id="7"/>
+    <field name="errorMessage" uuid="F0080008000000000000000000000000" type="10" limiting_length="200" id="8"/>
+    <primary_key field_name="ID" field_uuid="F0080001000000000000000000000000"/>
+  </table>
+  <table name="AuditEvent" uuid="A0090000000000000000000000000000" id="9">
+    <field name="ID" uuid="F0090001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="occurredAt" uuid="F0090002000000000000000000000000" type="10" limiting_length="32" id="2"/>
+    <field name="actor" uuid="F0090003000000000000000000000000" type="10" limiting_length="40" id="3"/>
+    <field name="entityType" uuid="F0090004000000000000000000000000" type="10" limiting_length="32" id="4"/>
+    <field name="entityRef" uuid="F0090005000000000000000000000000" type="10" limiting_length="40" id="5"/>
+    <field name="action" uuid="F0090006000000000000000000000000" type="10" limiting_length="32" id="6"/>
+    <field name="detail" uuid="F0090007000000000000000000000000" type="14" id="7"/>
+    <primary_key field_name="ID" field_uuid="F0090001000000000000000000000000"/>
+  </table>
+  <table name="AppState" uuid="A0100000000000000000000000000000" id="10">
+    <field name="ID" uuid="F0100001000000000000000000000000" type="4" autosequence="true" unique="true" not_null="true" id="1"/>
+    <field name="settingKey" uuid="F0100002000000000000000000000000" type="10" limiting_length="40" id="2"/>
+    <field name="settingValue" uuid="F0100003000000000000000000000000" type="10" limiting_length="120" id="3"/>
+    <primary_key field_name="ID" field_uuid="F0100001000000000000000000000000"/>
+  </table>
+  <relation name_Nto1="material" name_1toN="emissionFactors" uuid="D0010000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0020007000000000000000000000000" name="materialID">
+        <table_ref uuid="A0020000000000000000000000000000" name="EmissionFactor"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0010001000000000000000000000000" name="ID">
+        <table_ref uuid="A0010000000000000000000000000000" name="Material"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <relation name_Nto1="project" name_1toN="lots" uuid="D0020000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0040003000000000000000000000000" name="projectID">
+        <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0030001000000000000000000000000" name="ID">
+        <table_ref uuid="A0030000000000000000000000000000" name="Project"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <relation name_Nto1="material" name_1toN="lots" uuid="D0030000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0040004000000000000000000000000" name="materialID">
+        <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0010001000000000000000000000000" name="ID">
+        <table_ref uuid="A0010000000000000000000000000000" name="Material"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <relation name_Nto1="emissionFactor" name_1toN="lots" uuid="D0040000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0040005000000000000000000000000" name="emissionFactorID">
+        <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0020001000000000000000000000000" name="ID">
+        <table_ref uuid="A0020000000000000000000000000000" name="EmissionFactor"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <relation name_Nto1="lot" name_1toN="reservations" uuid="D0050000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0060003000000000000000000000000" name="lotID">
+        <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0040001000000000000000000000000" name="ID">
+        <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <relation name_Nto1="buyer" name_1toN="reservations" uuid="D0060000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0060004000000000000000000000000" name="buyerID">
+        <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0050001000000000000000000000000" name="ID">
+        <table_ref uuid="A0050000000000000000000000000000" name="Buyer"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <relation name_Nto1="reservation" name_1toN="passports" uuid="D0070000000000000000000000000000" auto_load_Nto1="false" auto_load_1toN="false" integrity="reject" state="1">
+    <related_field kind="source">
+      <field_ref uuid="F0070003000000000000000000000000" name="reservationID">
+        <table_ref uuid="A0070000000000000000000000000000" name="Passport"/>
+      </field_ref>
+    </related_field>
+    <related_field kind="destination">
+      <field_ref uuid="F0060001000000000000000000000000" name="ID">
+        <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+      </field_ref>
+    </related_field>
+  </relation>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0010001000000000000000000000000">
+    <field_ref uuid="F0010002000000000000000000000000" name="code">
+      <table_ref uuid="A0010000000000000000000000000000" name="Material"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0020002000000000000000000000000">
+    <field_ref uuid="F0020007000000000000000000000000" name="materialID">
+      <table_ref uuid="A0020000000000000000000000000000" name="EmissionFactor"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0030003000000000000000000000000">
+    <field_ref uuid="F0030002000000000000000000000000" name="code">
+      <table_ref uuid="A0030000000000000000000000000000" name="Project"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0040004000000000000000000000000">
+    <field_ref uuid="F0040002000000000000000000000000" name="lotNumber">
+      <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0040005000000000000000000000000">
+    <field_ref uuid="F0040003000000000000000000000000" name="projectID">
+      <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0040006000000000000000000000000">
+    <field_ref uuid="F0040004000000000000000000000000" name="materialID">
+      <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0040007000000000000000000000000">
+    <field_ref uuid="F0040005000000000000000000000000" name="emissionFactorID">
+      <table_ref uuid="A0040000000000000000000000000000" name="Lot"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0050008000000000000000000000000">
+    <field_ref uuid="F0050002000000000000000000000000" name="code">
+      <table_ref uuid="A0050000000000000000000000000000" name="Buyer"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0060009000000000000000000000000">
+    <field_ref uuid="F0060002000000000000000000000000" name="reference">
+      <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0060010000000000000000000000000">
+    <field_ref uuid="F0060003000000000000000000000000" name="lotID">
+      <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0060011000000000000000000000000">
+    <field_ref uuid="F0060004000000000000000000000000" name="buyerID">
+      <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="7" uuid="C0060012000000000000000000000000">
+    <field_ref uuid="F0060010000000000000000000000000" name="requestKey">
+      <table_ref uuid="A0060000000000000000000000000000" name="Reservation"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0070013000000000000000000000000">
+    <field_ref uuid="F0070002000000000000000000000000" name="passportNumber">
+      <table_ref uuid="A0070000000000000000000000000000" name="Passport"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="3" uuid="C0070014000000000000000000000000">
+    <field_ref uuid="F0070003000000000000000000000000" name="reservationID">
+      <table_ref uuid="A0070000000000000000000000000000" name="Passport"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="false" type="7" uuid="C0080015000000000000000000000000">
+    <field_ref uuid="F0080003000000000000000000000000" name="subjectKey">
+      <table_ref uuid="A0080000000000000000000000000000" name="ExternalSnapshot"/>
+    </field_ref>
+  </index>
+  <index kind="regular" unique_keys="true" type="7" uuid="C0100016000000000000000000000000">
+    <field_ref uuid="F0100002000000000000000000000000" name="settingKey">
+      <table_ref uuid="A0100000000000000000000000000000" name="AppState"/>
+    </field_ref>
+  </index>
+  <base_extra>
+    <journal_file journal_file_enabled="true"/>
+  </base_extra>
+</base>
