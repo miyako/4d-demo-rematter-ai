@@ -1,0 +1,6 @@
+[PASS] reopen.seed-idempotent lots=8
+[PASS] reopen.persisted-reservation found=True
+[PASS] reopen.persisted-status status=Reserved
+[PASS] reopen.free-tonnage-after-restart free=1.2
+[PASS] reopen.report-readable lots=8
+TEST_ALL_PASSED reopen checks=5

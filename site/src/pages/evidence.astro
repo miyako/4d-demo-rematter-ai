@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Evidence" current="evidence">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">What was run</p>
+      <h1>Evidence behind the claims</h1>
+      <p class="lead">Each gate below was executed with the real 4D runtime or with the real service it names. Results are copied from the files in the repository (<code>docs/evidence/</code>).</p>
+      <table>
+        <thead><tr><th>Gate</th><th>How it was run</th><th>Result</th><th>File</th></tr></thead>
+        <tbody>
+          <tr><td>Compile</td><td>tool4d, <code>Compile project</code> for two targets</td><td>0 errors, 0 warnings</td><td><a href={`${base}evidence/final-compile.json`}>final-compile.json</a></td></tr>
+          <tr><td>Acceptance, fresh data</td><td>tool4d, <code>TEST_Run</code> on a new data file</td><td>45 of 45 checks passed</td><td><a href={`${base}evidence/final-acceptance-fresh.json`}>final-acceptance-fresh.json</a></td></tr>
+          <tr><td>Close and reopen</td><td>Second process on the same data file</td><td>5 of 5 checks passed</td><td><a href={`${base}evidence/final-acceptance-reopen.json`}>final-acceptance-reopen.json</a></td></tr>
+          <tr><td>Live forecast</td><td>One request to Open-Meteo from the runtime</td><td>7 days, 3 dry days, stored with provenance</td><td><a href={`${base}evidence/final-weather-live.json`}>final-weather-live.json</a></td></tr>
+          <tr><td>Printed documents</td><td>tool4d, <code>TEST_PDF</code></td><td>Passport and summary written, one A4 page each</td><td><a href={`${base}downloads/passport-MP-2026-000001.pdf`}>passport sample</a></td></tr>
+          <tr><td>First window and states</td><td>Real 4D GUI, window captured by process id</td><td>Workspace, reservation, dashboard, tutorial, preferences</td><td><a href={`${base}screenshots/runtime-workspace.png`}>runtime-workspace.png</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Not tested</h2>
+      <div class="note">
+        <ul style="margin:0;padding-left:20px">
+          <li>No button was pressed in the GUI. Synthetic clicks were not used, because the desktop was shared.</li>
+          <li>Only 4D 21.3 LTS build 100719 on macOS was used. Windows and other builds were not tested.</li>
+          <li>Concurrent users were not stress-tested.</li>
+          <li>The printed PDFs were not printed on paper.</li>
+          <li>No external review (user or 4D developer) has taken place yet.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Build log</h2>
+      <p class="lead">Work time and token use for this build, as recorded in the repository's README.</p>
+      <p>See the table in <a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/README.md#build-log">README.md, section Build log</a>.</p>
+    </div>
+  </section>
+</Base>

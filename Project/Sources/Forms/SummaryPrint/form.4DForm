@@ -1,0 +1,269 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 559,
+  "windowMinHeight": 740,
+  "windowMaxWidth": 559,
+  "windowMaxHeight": 740,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onPrintingDetail"
+  ],
+  "windowTitle": "Inventory and reuse summary",
+  "destination": "detailPrinter",
+  "markerHeader": 0,
+  "markerBody": 740,
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "sTitle": {
+          "type": "text",
+          "left": 18,
+          "top": 18,
+          "width": 520,
+          "height": 34,
+          "text": "Inventory and reuse summary",
+          "fontSize": 22,
+          "fontWeight": "bold"
+        },
+        "sDate": {
+          "type": "input",
+          "left": 18,
+          "top": 56,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfGenerated",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "sKpiHead": {
+          "type": "text",
+          "left": 18,
+          "top": 92,
+          "width": 520,
+          "height": 20,
+          "text": "Totals",
+          "fontWeight": "bold"
+        },
+        "k1": {
+          "type": "input",
+          "left": 18,
+          "top": 116,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfKpi1",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "k2": {
+          "type": "input",
+          "left": 18,
+          "top": 140,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfKpi2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "k3": {
+          "type": "input",
+          "left": 18,
+          "top": 164,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfKpi3",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "k4": {
+          "type": "input",
+          "left": 18,
+          "top": 188,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfKpi4",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "k5": {
+          "type": "input",
+          "left": 18,
+          "top": 212,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfKpi5",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "k6": {
+          "type": "input",
+          "left": 18,
+          "top": 236,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfKpi6",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "sMatHead": {
+          "type": "text",
+          "left": 18,
+          "top": 266,
+          "width": 520,
+          "height": 20,
+          "text": "By material",
+          "fontWeight": "bold"
+        },
+        "m1": {
+          "type": "input",
+          "left": 18,
+          "top": 290,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfMat1",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "m2": {
+          "type": "input",
+          "left": 18,
+          "top": 314,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfMat2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "m3": {
+          "type": "input",
+          "left": 18,
+          "top": 338,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfMat3",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "m4": {
+          "type": "input",
+          "left": 18,
+          "top": 362,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfMat4",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "m5": {
+          "type": "input",
+          "left": 18,
+          "top": 386,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfMat5",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "sProjHead": {
+          "type": "text",
+          "left": 18,
+          "top": 420,
+          "width": 520,
+          "height": 20,
+          "text": "By demolition project",
+          "fontWeight": "bold"
+        },
+        "p1": {
+          "type": "input",
+          "left": 18,
+          "top": 444,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfProj1",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "p2": {
+          "type": "input",
+          "left": 18,
+          "top": 468,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfProj2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "p3": {
+          "type": "input",
+          "left": 18,
+          "top": 492,
+          "width": 520,
+          "height": 20,
+          "dataSource": "pdfProj3",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10
+        },
+        "sNote1": {
+          "type": "input",
+          "left": 18,
+          "top": 520,
+          "width": 520,
+          "height": 18,
+          "dataSource": "pdfNote1",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10,
+          "stroke": "#5B6470"
+        },
+        "sNote2": {
+          "type": "input",
+          "left": 18,
+          "top": 540,
+          "width": 520,
+          "height": 18,
+          "dataSource": "pdfNote2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10,
+          "stroke": "#5B6470"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 480,
+  "windowMinHeight": 380,
+  "windowMaxWidth": 480,
+  "windowMaxHeight": 380,
+  "rightMargin": 20,
+  "bottomMargin": 20,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "Preferences",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "title": {
+          "type": "text",
+          "left": 24,
+          "top": 18,
+          "width": 430,
+          "height": 26,
+          "text": "Preferences",
+          "fontSize": 18,
+          "fontWeight": "bold"
+        },
+        "note": {
+          "type": "text",
+          "left": 24,
+          "top": 46,
+          "width": 430,
+          "height": 18,
+          "text": "Saved outside the business data. Printed documents are not affected.",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "appearanceLabel": {
+          "type": "text",
+          "left": 24,
+          "top": 86,
+          "width": 150,
+          "height": 20,
+          "text": "Appearance"
+        },
+        "appearanceDrop": {
+          "type": "dropdown",
+          "left": 180,
+          "top": 82,
+          "width": 260,
+          "height": 24,
+          "dataSource": "Form.appearance",
+          "dataSourceTypeHint": "object"
+        },
+        "landingLabel": {
+          "type": "text",
+          "left": 24,
+          "top": 120,
+          "width": 150,
+          "height": 20,
+          "text": "Opens at startup"
+        },
+        "landingDrop": {
+          "type": "dropdown",
+          "left": 180,
+          "top": 116,
+          "width": 260,
+          "height": 24,
+          "dataSource": "Form.landing",
+          "dataSourceTypeHint": "object"
+        },
+        "accentLabel": {
+          "type": "text",
+          "left": 24,
+          "top": 154,
+          "width": 150,
+          "height": 20,
+          "text": "Accent colour"
+        },
+        "accentDrop": {
+          "type": "dropdown",
+          "left": 180,
+          "top": 150,
+          "width": 260,
+          "height": 24,
+          "dataSource": "Form.accent",
+          "dataSourceTypeHint": "object"
+        },
+        "densityLabel": {
+          "type": "text",
+          "left": 24,
+          "top": 188,
+          "width": 150,
+          "height": 20,
+          "text": "Density"
+        },
+        "densityDrop": {
+          "type": "dropdown",
+          "left": 180,
+          "top": 184,
+          "width": 260,
+          "height": 24,
+          "dataSource": "Form.density",
+          "dataSourceTypeHint": "object"
+        },
+        "errorText": {
+          "type": "input",
+          "left": 24,
+          "top": 224,
+          "width": 430,
+          "height": 40,
+          "dataSource": "Form.errorText",
+          "stroke": "#B00020",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "cancelButton": {
+          "type": "button",
+          "left": 280,
+          "top": 318,
+          "width": 80,
+          "height": 28,
+          "text": "Cancel",
+          "action": "cancel"
+        },
+        "saveButton": {
+          "type": "button",
+          "left": 370,
+          "top": 318,
+          "width": 90,
+          "height": 28,
+          "text": "Save",
+          "defaultButton": true,
+          "method": "ObjectMethods/saveButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 620,
+  "windowMinHeight": 390,
+  "windowMaxWidth": 620,
+  "windowMaxHeight": 390,
+  "rightMargin": 20,
+  "bottomMargin": 20,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "Guided tutorial",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "stepCount": {
+          "type": "input",
+          "left": 24,
+          "top": 16,
+          "width": 570,
+          "height": 18,
+          "dataSource": "Form.stepCount",
+          "fontSize": 11,
+          "stroke": "#5B6470",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "stepTitle": {
+          "type": "input",
+          "left": 24,
+          "top": 38,
+          "width": 570,
+          "height": 28,
+          "dataSource": "Form.stepTitle",
+          "fontSize": 18,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "stepBody": {
+          "type": "input",
+          "left": 24,
+          "top": 74,
+          "width": 570,
+          "height": 176,
+          "dataSource": "Form.stepBody",
+          "dataSourceTypeHint": "text",
+          "multiline": "yes",
+          "wordwrap": "normal",
+          "enterable": false
+        },
+        "stepForm": {
+          "type": "input",
+          "left": 24,
+          "top": 258,
+          "width": 570,
+          "height": 20,
+          "dataSource": "Form.stepForm",
+          "stroke": "#1F4E79",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "backButton": {
+          "type": "button",
+          "left": 24,
+          "top": 300,
+          "width": 90,
+          "height": 28,
+          "text": "Back",
+          "method": "ObjectMethods/backButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "nextButton": {
+          "type": "button",
+          "left": 124,
+          "top": 300,
+          "width": 90,
+          "height": 28,
+          "text": "Next",
+          "defaultButton": true,
+          "method": "ObjectMethods/nextButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "skipButton": {
+          "type": "button",
+          "left": 224,
+          "top": 300,
+          "width": 130,
+          "height": 28,
+          "text": "Skip tutorial",
+          "method": "ObjectMethods/skipButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "restartButton": {
+          "type": "button",
+          "left": 364,
+          "top": 300,
+          "width": 90,
+          "height": 28,
+          "text": "Restart",
+          "method": "ObjectMethods/restartButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "closeTutButton": {
+          "type": "button",
+          "left": 504,
+          "top": 300,
+          "width": 90,
+          "height": 28,
+          "text": "Close",
+          "action": "cancel"
+        }
+      }
+    }
+  ]
+}

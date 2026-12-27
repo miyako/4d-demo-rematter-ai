@@ -1,0 +1,51 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  current: string;
+}
+
+const { title, description = 'ReMatter: a native 4D desktop application for a circular construction-materials exchange.', current } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const links = [
+  { href: '/', label: 'Overview', key: 'overview' },
+  { href: '/workflows/', label: 'Workflows', key: 'workflows' },
+  { href: '/architecture/', label: 'Architecture', key: 'architecture' },
+  { href: '/evidence/', label: 'Evidence', key: 'evidence' },
+  { href: '/brochure/', label: 'Brochure', key: 'brochure' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title} · ReMatter</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={`${base}`}>Re<span>Matter</span></a>
+        <nav class="nav" aria-label="Main">
+          {links.map((item) => (
+            <a href={`${base}${item.href.replace(/^\//, '')}`} aria-current={current === item.key ? 'page' : undefined}>{item.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <span>ReMatter · a 4D 21.3 LTS desktop demonstration built from the business brief in the repository.</span>
+        <span>Images: AI-generated (OpenRouter, recraft/recraft-v4.1) · see <a href={`${base}evidence/`}>evidence</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

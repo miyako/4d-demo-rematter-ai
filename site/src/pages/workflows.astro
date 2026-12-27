@@ -1,0 +1,61 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Workflows" current="workflows">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">Acceptance scenario</p>
+      <h1>A reservation, from the first look to the passport</h1>
+      <p class="lead">The guided tutorial follows this scenario on the demonstration data. Each step below lists what the application shows, and the value the acceptance tests check.</p>
+      <ol class="steps">
+        <li><strong>Read the free tonnage.</strong><p>LOT-2026-0113 (reclaimed oak flooring, grade A, 2.4 t) has no reservations yet, so 2.4 t are free. Check: <code>acceptance.free-before</code>.</p></li>
+        <li><strong>Reserve 1.0 t for a buyer.</strong><p>Choose the buyer and enter 1.0. The lot now shows 1.4 t free and one new reservation (RSV-2026-00005 in the test run). One audit row is written in the same transaction. Checks: <code>acceptance.reserve</code>, <code>acceptance.free-after</code>, <code>acceptance.audit-row</code>.</p></li>
+        <li><strong>Repeat the request.</strong><p>A double click, or a retry with the same request key, returns the first reservation and creates nothing. Checks: <code>idempotent.replay</code>, <code>idempotent.no-duplicate</code>.</p></li>
+        <li><strong>Ask for more than is free.</strong><p>3.0 t is refused with the message "Only 1.400 t of lot LOT-2026-0113 are available; 3.000 t were requested." No reservation and no audit row are written. Check: <code>limit.over-allocation-refused</code>.</p></li>
+        <li><strong>Dispatch, then try to cancel.</strong><p>Dispatched is terminal: the cancel is refused, and the stock stays out of the free tonnage. Checks: <code>status.dispatch</code>, <code>status.dispatched-is-terminal</code>.</p></li>
+        <li><strong>Cancel a reservation.</strong><p>Cancelling returns its tonnage to the lot. Check: <code>cancel.releases-stock</code>.</p></li>
+        <li><strong>Issue the material passport.</strong><p>One passport per reservation, with a snapshot. Issuing again returns the same number. Checks: <code>passport.issue-reserved</code>, <code>passport.idempotent</code>.</p></li>
+        <li><strong>Check the totals.</strong><p>Dashboard totals equal the sums computed directly from the records, including the CO2e figure. Checks: <code>report.tonnes-total</code>, <code>report.co2-total</code>.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Invalid input is refused without a trace</h2>
+      <table>
+        <thead><tr><th>Request</th><th>Result</th><th>Written?</th></tr></thead>
+        <tbody>
+          <tr><td>Quantity 0 or negative</td><td>"Enter a quantity greater than zero."</td><td>No</td></tr>
+          <tr><td>Missing request key</td><td>"The reservation has no request key."</td><td>No</td></tr>
+          <tr><td>Unknown buyer</td><td>"The buyer no longer exists."</td><td>No</td></tr>
+          <tr><td>Quarantined lot</td><td>"Lot LOT-2026-0110 cannot take reservations (status Quarantined)."</td><td>No</td></tr>
+          <tr><td>Cancelled passport request</td><td>Refused: a passport needs a Reserved or Dispatched reservation.</td><td>No</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Reservation lifecycle</h2>
+      <svg viewBox="0 0 640 220" role="img" aria-labelledby="lc-title lc-desc" style="width:100%;max-width:640px;background:#fff;border:1px solid #e4ddd0;border-radius:14px">
+        <title id="lc-title">Reservation lifecycle</title>
+        <desc id="lc-desc">A reservation starts as Reserved. It can move to Dispatched or to Cancelled. Both end states are final.</desc>
+        <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3c4650"/></marker></defs>
+        <rect x="30" y="80" width="170" height="60" rx="14" fill="#e6eee2" stroke="#5f7d5a" stroke-width="2"/>
+        <text x="115" y="116" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="700" fill="#22262b">Reserved</text>
+        <rect x="330" y="20" width="200" height="60" rx="14" fill="#fff" stroke="#3c4650" stroke-width="2"/>
+        <text x="430" y="56" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="700" fill="#22262b">Dispatched</text>
+        <rect x="330" y="140" width="200" height="60" rx="14" fill="#fff" stroke="#3c4650" stroke-width="2"/>
+        <text x="430" y="176" text-anchor="middle" font-family="system-ui" font-size="18" font-weight="700" fill="#22262b">Cancelled</text>
+        <path d="M200 100 C 260 100, 270 50, 330 50" fill="none" stroke="#3c4650" stroke-width="2" marker-end="url(#arr)"/>
+        <path d="M200 120 C 260 120, 270 170, 330 170" fill="none" stroke="#3c4650" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="262" y="60" font-family="system-ui" font-size="14" fill="#5b6470">mark as dispatched</text>
+        <text x="262" y="196" font-family="system-ui" font-size="14" fill="#5b6470">cancel (stock returns)</text>
+      </svg>
+      <p style="color:#5b6470;font-size:15px;margin-top:10px">Only Reserved can change. The rule is in one method, <code>ReservationEntity.canMoveTo()</code>.</p>
+    </div>
+  </section>
+</Base>

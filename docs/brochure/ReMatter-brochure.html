@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ReMatter brochure</title>
+<style>
+  @page { size: A4; margin: 0; }
+  :root { --ink:#22262b; --muted:#5b6470; --sage:#5f7d5a; --sage-soft:#e6eee2; --terracotta:#b5573a; --cream:#fbf8f2; --line:#e4ddd0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); font-family: system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  .page { width: 210mm; height: 297mm; position: relative; overflow: hidden; page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  /* Cover */
+  .cover { background: var(--cream); }
+  .cover img { position: absolute; left: 0; bottom: 0; width: 210mm; height: 262mm; object-fit: cover; object-position: center bottom; }
+  .cover .top { position: absolute; left: 18mm; right: 18mm; top: 18mm; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 9pt; color: var(--terracotta); font-weight: 700; margin: 0 0 6mm; }
+  .cover h1 { font-size: 44pt; line-height: 1.02; margin: 0 0 4mm; letter-spacing: -0.02em; }
+  .cover p.sub { font-size: 14pt; color: var(--muted); margin: 0; max-width: 150mm; }
+  .cover .foot { position: absolute; left: 18mm; right: 18mm; bottom: 12mm; font-size: 8.5pt; color: var(--muted); background: rgba(251,248,242,.9); padding: 4mm 5mm; border-radius: 3mm; }
+  /* Inner pages */
+  .inner { padding: 18mm 18mm 16mm; }
+  h2 { font-size: 20pt; letter-spacing: -0.01em; margin: 0 0 4mm; }
+  h3 { font-size: 11.5pt; margin: 0 0 1.5mm; }
+  p, li { font-size: 10pt; line-height: 1.5; color: #353b43; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 3mm; padding: 4mm 4.5mm; background: #fff; }
+  .card p { margin: 0; color: var(--muted); }
+  .steps { margin: 4mm 0 0; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding: 2.5mm 0 2.5mm 11mm; border-bottom: 1px solid var(--line); }
+  .steps li::before { content: counter(s); position: absolute; left: 0; top: 2.6mm; width: 6.5mm; height: 6.5mm; border-radius: 50%; background: var(--sage); color: #fff; font-weight: 700; font-size: 9pt; text-align: center; line-height: 6.5mm; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 5mm 0; }
+  .stat { background: var(--sage-soft); border-radius: 3mm; padding: 4mm; }
+  .stat b { display: block; font-size: 18pt; color: #3c4650; }
+  .stat span { font-size: 8.5pt; color: var(--muted); }
+  .note { background: #f6e6df; border-left: 1.2mm solid var(--terracotta); padding: 3.5mm 4mm; border-radius: 2mm; margin-top: 5mm; }
+  .note p { margin: 0; font-size: 9pt; }
+  .contents { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; margin-top: 3mm; }
+  .contents div { font-size: 9.5pt; }
+  .footer { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; font-size: 8pt; color: var(--muted); display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 2.5mm; }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <img src="../assets/openrouter-brochure-cover-3x4.webp" alt="">
+  <div class="top">
+    <p class="eyebrow">Circular construction-materials exchange</p>
+    <h1>ReMatter</h1>
+    <p class="sub">Reserve recovered materials once, document their provenance, and report the reuse impact, in a native 4D desktop application.</p>
+  </div>
+  <div class="foot">Cover illustration generated with OpenRouter (recraft/recraft-v4.1). Demonstration data is synthetic. Emission factors are placeholders until an approved dataset is loaded.</div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <p class="eyebrow">What it does</p>
+    <h2>From a recovered lot to a passport in one workspace</h2>
+    <p>A yard coordinator sees the tonnage that is really free, reserves it for a buyer without double allocation, and hands over a document that shows where the material came from.</p>
+    <div class="grid">
+      <div class="card"><h3>Free tonnage, computed</h3><p>Each lot shows what is free after open and dispatched reservations. It never goes below zero.</p></div>
+      <div class="card"><h3>Reserve without double allocation</h3><p>A request above the free tonnage is refused with the free amount. A repeated click creates nothing new.</p></div>
+      <div class="card"><h3>Dispatch or cancel, with an audit trail</h3><p>Status changes and passports are recorded in the same transaction as the change itself.</p></div>
+      <div class="card"><h3>Material passport</h3><p>One A4 page: lot, grade, project, buyer, bay, emission factor and its source, as they were on the issue date.</p></div>
+      <div class="card"><h3>Reuse impact</h3><p>Totals by material and by project, with the kg CO2e avoided if the stock is reused.</p></div>
+      <div class="card"><h3>Forecast for planning</h3><p>Seven-day precipitation and temperature for each project, from the public Open-Meteo API, stored with their source and time.</p></div>
+    </div>
+
+    <h3 style="margin-top:6mm">How a reservation works</h3>
+    <ol class="steps">
+      <li><b>Choose a lot.</b> The inspector shows its material, project, stock, reservations and free tonnage.</li>
+      <li><b>Reserve tonnes for a buyer.</b> The dialog shows the free tonnage before you save.</li>
+      <li><b>Issue the passport.</b> One document per reservation, reprinted unchanged.</li>
+      <li><b>Dispatch or cancel.</b> Dispatch is final; cancelling returns the tonnage to the lot.</li>
+    </ol>
+  </div>
+  <div class="footer"><span>ReMatter · brochure, page 1 of 2</span><span>4D 21.3 LTS · native desktop</span></div>
+</section>
+
+<section class="page">
+  <div class="inner">
+    <p class="eyebrow">Built to be checked</p>
+    <h2>Evidence, not promises</h2>
+    <div class="stats">
+      <div class="stat"><b>0</b><span>compile errors and warnings (two targets)</span></div>
+      <div class="stat"><b>45/45</b><span>acceptance checks on fresh data</span></div>
+      <div class="stat"><b>5/5</b><span>checks after closing and reopening</span></div>
+      <div class="stat"><b>1</b><span>live forecast request, stored with provenance</span></div>
+    </div>
+    <p>The catalog holds ten tables, seven relations and sixteen indexes. Reservations, status changes, passport issue and the seed each run in one transaction and are cancelled as a whole on failure. Reruns of the demonstration seed change nothing.</p>
+
+    <h3 style="margin-top:6mm">Inside the box</h3>
+    <div class="contents">
+      <div>• Workspace: lots, inspector, reservations</div>
+      <div>• Reservation dialog with request key</div>
+      <div>• Dashboard: totals, materials, projects</div>
+      <div>• Guided tutorial: six steps, skip and replay</div>
+      <div>• Preferences: stored outside the business data</div>
+      <div>• Summary and passport PDFs</div>
+    </div>
+
+    <h3 style="margin-top:6mm">Scope, stated plainly</h3>
+    <div class="note">
+      <p>Not included yet: user accounts and roles, applying the appearance and accent preferences to the windows, charts, an approved emission-factor dataset, localised resources, and scale or weighbridge integration. Full list: <code>docs/limitations.md</code> in the repository.</p>
+    </div>
+  </div>
+  <div class="footer"><span>ReMatter · brochure, page 2 of 2</span><span>Evidence: docs/evidence in the repository</span></div>
+</section>
+
+</body>
+</html>

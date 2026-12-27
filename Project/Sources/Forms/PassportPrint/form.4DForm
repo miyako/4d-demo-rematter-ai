@@ -1,0 +1,337 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "fixed",
+  "windowSizingY": "fixed",
+  "windowMinWidth": 559,
+  "windowMinHeight": 740,
+  "windowMaxWidth": 559,
+  "windowMaxHeight": 740,
+  "rightMargin": 0,
+  "bottomMargin": 0,
+  "events": [
+    "onPrintingDetail"
+  ],
+  "windowTitle": "Material passport",
+  "destination": "detailPrinter",
+  "markerHeader": 0,
+  "markerBody": 740,
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "pTitle": {
+          "type": "text",
+          "left": 18,
+          "top": 18,
+          "width": 520,
+          "height": 34,
+          "text": "Material passport",
+          "fontSize": 24,
+          "fontWeight": "bold"
+        },
+        "pNumber": {
+          "type": "input",
+          "left": 18,
+          "top": 56,
+          "width": 520,
+          "height": 22,
+          "dataSource": "pdfPassportNumber",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 15,
+          "fontWeight": "bold"
+        },
+        "pIntro": {
+          "type": "text",
+          "left": 18,
+          "top": 80,
+          "width": 520,
+          "height": 18,
+          "text": "Provenance record issued by ReMatter. Values are those recorded on the issue date.",
+          "fontSize": 10,
+          "stroke": "#5B6470"
+        },
+        "pL1": {
+          "type": "text",
+          "left": 18,
+          "top": 118,
+          "width": 170,
+          "height": 20,
+          "text": "Reservation"
+        },
+        "pV1": {
+          "type": "input",
+          "left": 196,
+          "top": 118,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText1",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL2": {
+          "type": "text",
+          "left": 18,
+          "top": 142,
+          "width": 170,
+          "height": 20,
+          "text": "Issued on"
+        },
+        "pV2": {
+          "type": "input",
+          "left": 196,
+          "top": 142,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL3": {
+          "type": "text",
+          "left": 18,
+          "top": 166,
+          "width": 170,
+          "height": 20,
+          "text": "Lot number"
+        },
+        "pV3": {
+          "type": "input",
+          "left": 196,
+          "top": 166,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText3",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL4": {
+          "type": "text",
+          "left": 18,
+          "top": 190,
+          "width": 170,
+          "height": 20,
+          "text": "Material"
+        },
+        "pV4": {
+          "type": "input",
+          "left": 196,
+          "top": 190,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText4",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL5": {
+          "type": "text",
+          "left": 18,
+          "top": 214,
+          "width": 170,
+          "height": 20,
+          "text": "Material code and category"
+        },
+        "pV5": {
+          "type": "input",
+          "left": 196,
+          "top": 214,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText5",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL6": {
+          "type": "text",
+          "left": 18,
+          "top": 238,
+          "width": 170,
+          "height": 20,
+          "text": "Grade"
+        },
+        "pV6": {
+          "type": "input",
+          "left": 196,
+          "top": 238,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText6",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL7": {
+          "type": "text",
+          "left": 18,
+          "top": 262,
+          "width": 170,
+          "height": 20,
+          "text": "Lot quantity"
+        },
+        "pV7": {
+          "type": "input",
+          "left": 196,
+          "top": 262,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText7",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL8": {
+          "type": "text",
+          "left": 18,
+          "top": 286,
+          "width": 170,
+          "height": 20,
+          "text": "Reserved quantity"
+        },
+        "pV8": {
+          "type": "input",
+          "left": 196,
+          "top": 286,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText8",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL9": {
+          "type": "text",
+          "left": 18,
+          "top": 310,
+          "width": 170,
+          "height": 20,
+          "text": "Storage bay"
+        },
+        "pV9": {
+          "type": "input",
+          "left": 196,
+          "top": 310,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText9",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL10": {
+          "type": "text",
+          "left": 18,
+          "top": 334,
+          "width": 170,
+          "height": 20,
+          "text": "Project"
+        },
+        "pV10": {
+          "type": "input",
+          "left": 196,
+          "top": 334,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText10",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL11": {
+          "type": "text",
+          "left": 18,
+          "top": 358,
+          "width": 170,
+          "height": 20,
+          "text": "Buyer"
+        },
+        "pV11": {
+          "type": "input",
+          "left": 196,
+          "top": 358,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText11",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL12": {
+          "type": "text",
+          "left": 18,
+          "top": 382,
+          "width": 170,
+          "height": 20,
+          "text": "Emission factor"
+        },
+        "pV12": {
+          "type": "input",
+          "left": 196,
+          "top": 382,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText12",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pL13": {
+          "type": "text",
+          "left": 18,
+          "top": 406,
+          "width": 170,
+          "height": 20,
+          "text": "Factor source"
+        },
+        "pV13": {
+          "type": "input",
+          "left": 196,
+          "top": 406,
+          "width": 340,
+          "height": 20,
+          "dataSource": "pdfText13",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "pNote1": {
+          "type": "input",
+          "left": 18,
+          "top": 470,
+          "width": 520,
+          "height": 18,
+          "dataSource": "pdfNote1",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10,
+          "stroke": "#5B6470"
+        },
+        "pNote2": {
+          "type": "input",
+          "left": 18,
+          "top": 490,
+          "width": 520,
+          "height": 18,
+          "dataSource": "pdfNote2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none",
+          "fontSize": 10,
+          "stroke": "#5B6470"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+WEATHER_URL https://api.open-meteo.com/v1/forecast?latitude=51.9244&longitude=4.4777&daily=precipitation_sum,temperature_2m_max&timezone=auto&forecast_days=7
+WEATHER_OK retrieved=2026-12-27T09:18:44 days=7 dry=3

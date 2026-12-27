@@ -1,0 +1,557 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "variable",
+  "windowSizingY": "variable",
+  "windowMinWidth": 1100,
+  "windowMinHeight": 640,
+  "windowMaxWidth": 32767,
+  "windowMaxHeight": 32767,
+  "rightMargin": 20,
+  "bottomMargin": 20,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "ReMatter · Workspace",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "headerTitle": {
+          "type": "text",
+          "left": 24,
+          "top": 14,
+          "width": 320,
+          "height": 34,
+          "text": "ReMatter",
+          "fontSize": 24,
+          "fontWeight": "bold"
+        },
+        "headerSubtitle": {
+          "type": "text",
+          "left": 24,
+          "top": 50,
+          "width": 900,
+          "height": 20,
+          "text": "Circular construction-materials exchange: recovered lots, reservations and material passports",
+          "fontSize": 13,
+          "stroke": "#5B6470"
+        },
+        "searchLabel": {
+          "type": "text",
+          "left": 24,
+          "top": 92,
+          "width": 56,
+          "height": 22,
+          "text": "Search"
+        },
+        "searchInput": {
+          "type": "input",
+          "left": 84,
+          "top": 89,
+          "width": 420,
+          "height": 24,
+          "dataSource": "Form.searchText",
+          "dataSourceTypeHint": "text",
+          "placeholder": "Lot, material, project or buyer",
+          "method": "ObjectMethods/searchInput.4dm",
+          "events": [
+            "onDataChange"
+          ]
+        },
+        "searchButton": {
+          "type": "button",
+          "left": 514,
+          "top": 88,
+          "width": 96,
+          "height": 26,
+          "text": "Search",
+          "method": "ObjectMethods/searchButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "dashboardButton": {
+          "type": "button",
+          "left": 640,
+          "top": 88,
+          "width": 110,
+          "height": 26,
+          "text": "Dashboard",
+          "method": "ObjectMethods/dashboardButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "tutorialButton": {
+          "type": "button",
+          "left": 760,
+          "top": 88,
+          "width": 110,
+          "height": 26,
+          "text": "Tutorial",
+          "method": "ObjectMethods/tutorialButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "preferencesButton": {
+          "type": "button",
+          "left": 880,
+          "top": 88,
+          "width": 120,
+          "height": 26,
+          "text": "Preferences",
+          "method": "ObjectMethods/preferencesButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "lotsHeading": {
+          "type": "text",
+          "left": 24,
+          "top": 128,
+          "width": 700,
+          "height": 20,
+          "text": "Recovered lots (free tonnage is after reservations)",
+          "fontWeight": "bold"
+        },
+        "lotList": {
+          "type": "listbox",
+          "left": 24,
+          "top": 150,
+          "width": 700,
+          "height": 370,
+          "listboxType": "collection",
+          "dataSource": "Form.lots",
+          "currentItemSource": "Form.currentLot",
+          "rowHeight": "26px",
+          "resizingMode": "legacy",
+          "method": "ObjectMethods/lotList.4dm",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "colLot",
+              "dataSource": "This.lotNumber",
+              "width": 130,
+              "minWidth": 110,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrLot",
+                "text": "Lot"
+              }
+            },
+            {
+              "name": "colMaterial",
+              "dataSource": "This.material.name",
+              "width": 250,
+              "minWidth": 160,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrMaterial",
+                "text": "Material"
+              }
+            },
+            {
+              "name": "colGrade",
+              "dataSource": "This.grade",
+              "width": 60,
+              "minWidth": 50,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrGrade",
+                "text": "Grade"
+              }
+            },
+            {
+              "name": "colFree",
+              "dataSource": "This.freeLabel",
+              "width": 110,
+              "minWidth": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrFree",
+                "text": "Free"
+              }
+            },
+            {
+              "name": "colStatus",
+              "dataSource": "This.status",
+              "width": 110,
+              "minWidth": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrStatus",
+                "text": "Status"
+              }
+            }
+          ]
+        },
+        "detailTitle": {
+          "type": "input",
+          "left": 750,
+          "top": 128,
+          "width": 460,
+          "height": 26,
+          "dataSource": "Form.detail.title",
+          "fontSize": 18,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelMaterial": {
+          "type": "text",
+          "left": 750,
+          "top": 166,
+          "width": 150,
+          "height": 20,
+          "text": "Material"
+        },
+        "valueMaterial": {
+          "type": "input",
+          "left": 905,
+          "top": 166,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.material",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelProject": {
+          "type": "text",
+          "left": 750,
+          "top": 190,
+          "width": 150,
+          "height": 20,
+          "text": "Project"
+        },
+        "valueProject": {
+          "type": "input",
+          "left": 905,
+          "top": 190,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.project",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelGrade": {
+          "type": "text",
+          "left": 750,
+          "top": 214,
+          "width": 150,
+          "height": 20,
+          "text": "Grade"
+        },
+        "valueGrade": {
+          "type": "input",
+          "left": 905,
+          "top": 214,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.grade",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelStock": {
+          "type": "text",
+          "left": 750,
+          "top": 238,
+          "width": 150,
+          "height": 20,
+          "text": "In stock"
+        },
+        "valueStock": {
+          "type": "input",
+          "left": 905,
+          "top": 238,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.stock",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelReserved": {
+          "type": "text",
+          "left": 750,
+          "top": 262,
+          "width": 150,
+          "height": 20,
+          "text": "Reserved (open)"
+        },
+        "valueReserved": {
+          "type": "input",
+          "left": 905,
+          "top": 262,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.reserved",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelDispatched": {
+          "type": "text",
+          "left": 750,
+          "top": 286,
+          "width": 150,
+          "height": 20,
+          "text": "Dispatched"
+        },
+        "valueDispatched": {
+          "type": "input",
+          "left": 905,
+          "top": 286,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.dispatched",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelFree": {
+          "type": "text",
+          "left": 750,
+          "top": 310,
+          "width": 150,
+          "height": 20,
+          "text": "Free"
+        },
+        "valueFree": {
+          "type": "input",
+          "left": 905,
+          "top": 310,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.free",
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelCO2": {
+          "type": "text",
+          "left": 750,
+          "top": 334,
+          "width": 150,
+          "height": 20,
+          "text": "CO2e avoided"
+        },
+        "valueCO2": {
+          "type": "input",
+          "left": 905,
+          "top": 334,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.co2",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelBay": {
+          "type": "text",
+          "left": 750,
+          "top": 358,
+          "width": 150,
+          "height": 20,
+          "text": "Storage bay"
+        },
+        "valueBay": {
+          "type": "input",
+          "left": 905,
+          "top": 358,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.bay",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "labelStatus": {
+          "type": "text",
+          "left": 750,
+          "top": 382,
+          "width": 150,
+          "height": 20,
+          "text": "Status"
+        },
+        "valueStatus": {
+          "type": "input",
+          "left": 905,
+          "top": 382,
+          "width": 305,
+          "height": 20,
+          "dataSource": "Form.detail.status",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "reservationsHeading": {
+          "type": "text",
+          "left": 24,
+          "top": 530,
+          "width": 700,
+          "height": 20,
+          "text": "Reservations for the selected lot",
+          "fontWeight": "bold"
+        },
+        "reservationList": {
+          "type": "listbox",
+          "left": 24,
+          "top": 552,
+          "width": 700,
+          "height": 120,
+          "listboxType": "collection",
+          "dataSource": "Form.reservations",
+          "currentItemSource": "Form.currentReservation",
+          "rowHeight": "24px",
+          "resizingMode": "legacy",
+          "method": "ObjectMethods/reservationList.4dm",
+          "events": [
+            "onSelectionChange"
+          ],
+          "columns": [
+            {
+              "name": "colRef",
+              "dataSource": "This.reference",
+              "width": 140,
+              "minWidth": 130,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrRef",
+                "text": "Reference"
+              }
+            },
+            {
+              "name": "colBuyer",
+              "dataSource": "This.buyer.name",
+              "width": 220,
+              "minWidth": 160,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrBuyer",
+                "text": "Buyer"
+              }
+            },
+            {
+              "name": "colTonnes",
+              "dataSource": "This.tonnesLabel",
+              "width": 100,
+              "minWidth": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrTonnes",
+                "text": "Tonnes"
+              }
+            },
+            {
+              "name": "colRStatus",
+              "dataSource": "This.status",
+              "width": 110,
+              "minWidth": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrRStatus",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "colCreated",
+              "dataSource": "This.createdOn",
+              "width": 110,
+              "minWidth": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrCreated",
+                "text": "Created"
+              }
+            }
+          ]
+        },
+        "reserveButton": {
+          "type": "button",
+          "left": 750,
+          "top": 430,
+          "width": 210,
+          "height": 28,
+          "text": "Reserve…",
+          "method": "ObjectMethods/reserveButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "dispatchButton": {
+          "type": "button",
+          "left": 750,
+          "top": 466,
+          "width": 210,
+          "height": 28,
+          "text": "Mark as dispatched",
+          "method": "ObjectMethods/dispatchButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "cancelResButton": {
+          "type": "button",
+          "left": 750,
+          "top": 502,
+          "width": 210,
+          "height": 28,
+          "text": "Cancel reservation",
+          "method": "ObjectMethods/cancelResButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "passportButton": {
+          "type": "button",
+          "left": 750,
+          "top": 538,
+          "width": 210,
+          "height": 28,
+          "text": "Issue material passport…",
+          "method": "ObjectMethods/passportButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "statusText": {
+          "type": "input",
+          "left": 24,
+          "top": 690,
+          "width": 1190,
+          "height": 22,
+          "dataSource": "Form.statusMessage",
+          "stroke": "#1F4E79",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        }
+      }
+    }
+  ]
+}

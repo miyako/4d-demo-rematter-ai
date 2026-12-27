@@ -4,9 +4,18 @@
       "id": 1,
       "name": "Menu Bar #1",
       "items": [
-        { "link": 32001 },
-        { "link": 32002 },
-        { "link": 32003 }
+        {
+          "link": 32001
+        },
+        {
+          "link": 32002
+        },
+        {
+          "link": 32003
+        },
+        {
+          "link": 32010
+        }
       ]
     }
   ],
@@ -15,27 +24,86 @@
       "link": 32001,
       "title": ":xliff:CommonMenuFile",
       "items": [
-        { "title": ":xliff:CommonMenuItemQuit", "shortcutAccel": true, "shortcutKey": "Q", "action": "quit" }
+        {
+          "title": ":xliff:CommonMenuItemQuit",
+          "shortcutAccel": true,
+          "shortcutKey": "Q",
+          "action": "quit"
+        }
       ]
     },
     {
       "link": 32002,
       "title": ":xliff:CommonMenuEdit",
       "items": [
-        { "title": ":xliff:CommonMenuItemUndo", "shortcutAccel": true, "shortcutKey": "Z", "action": "undo" },
-        { "title": "(-", "isSeparator": true },
-        { "title": ":xliff:CommonMenuItemCut", "shortcutAccel": true, "shortcutKey": "X", "action": "cut" },
-        { "title": ":xliff:CommonMenuItemCopy", "shortcutAccel": true, "shortcutKey": "C", "action": "copy" },
-        { "title": ":xliff:CommonMenuItemPaste", "shortcutAccel": true, "shortcutKey": "V", "action": "paste" },
-        { "title": ":xliff:CommonMenuItemClear", "action": "clear" },
-        { "title": ":xliff:CommonMenuItemSelectAll", "shortcutAccel": true, "shortcutKey": "A", "action": "selectAll" }
+        {
+          "title": ":xliff:CommonMenuItemUndo",
+          "shortcutAccel": true,
+          "shortcutKey": "Z",
+          "action": "undo"
+        },
+        {
+          "title": "(-",
+          "isSeparator": true
+        },
+        {
+          "title": ":xliff:CommonMenuItemCut",
+          "shortcutAccel": true,
+          "shortcutKey": "X",
+          "action": "cut"
+        },
+        {
+          "title": ":xliff:CommonMenuItemCopy",
+          "shortcutAccel": true,
+          "shortcutKey": "C",
+          "action": "copy"
+        },
+        {
+          "title": ":xliff:CommonMenuItemPaste",
+          "shortcutAccel": true,
+          "shortcutKey": "V",
+          "action": "paste"
+        },
+        {
+          "title": ":xliff:CommonMenuItemClear",
+          "action": "clear"
+        },
+        {
+          "title": ":xliff:CommonMenuItemSelectAll",
+          "shortcutAccel": true,
+          "shortcutKey": "A",
+          "action": "selectAll"
+        }
       ]
     },
     {
       "link": 32003,
       "title": ":xliff:CommonMenuMode",
       "items": [
-        { "title": ":xliff:CommonMenuItemDesign", "action": "design" }
+        {
+          "title": ":xliff:CommonMenuItemDesign",
+          "action": "design"
+        }
+      ]
+    },
+    {
+      "link": 32010,
+      "title": "Help",
+      "items": [
+        {
+          "title": "Guided Tutorial",
+          "method": "TUT_Open"
+        },
+        {
+          "title": "Dashboard",
+          "method": "DASH_Open"
+        },
+        {
+          "title": "Preferences…",
+          "method": "PREF_Open",
+          "shortcutAccel": true,
+          "shortcutKey": ","
+        }
       ]
     }
   ]

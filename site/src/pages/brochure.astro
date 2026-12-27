@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Brochure" current="brochure">
+  <section>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Brochure · three A4 pages</p>
+        <h1>ReMatter at a glance</h1>
+        <p class="lead">For yards that recover demolition materials and want every tonne to be traceable, reserved once and documented.</p>
+        <ul style="padding-left:20px;color:#5b6470">
+          <li>Free tonnage after reservations, never negative.</li>
+          <li>Reserve, dispatch or cancel with an audit trail.</li>
+          <li>Material passports with the provenance of the issue date.</li>
+          <li>Reuse impact in kg CO2e, from versioned factors.</li>
+          <li>Weather forecasts for demolition planning, stored with their source.</li>
+        </ul>
+        <div class="actions">
+          <a class="button primary" href={`${base}downloads/ReMatter-brochure.pdf`}>Download the brochure (PDF)</a>
+          <a class="button" href={`${base}workflows/`}>See the workflow</a>
+        </div>
+      </div>
+      <img src={`${base}images/openrouter-brochure-cover-3x4.webp`} alt="Cover illustration: a circular reuse loop made of wood, brick and steel on a cream background" width="896" height="1216" />
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="note">The brochure's illustrations are AI-generated (OpenRouter, recraft/recraft-v4.1); the text is set in the document. The emission factors are placeholders until an approved dataset is loaded.</div>
+    </div>
+  </section>
+</Base>

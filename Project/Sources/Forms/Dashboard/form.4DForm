@@ -1,0 +1,421 @@
+{
+  "$4d": {
+    "version": "1",
+    "kind": "form"
+  },
+  "windowSizingX": "variable",
+  "windowSizingY": "variable",
+  "windowMinWidth": 1100,
+  "windowMinHeight": 720,
+  "windowMaxWidth": 32767,
+  "windowMaxHeight": 32767,
+  "rightMargin": 20,
+  "bottomMargin": 20,
+  "events": [
+    "onLoad"
+  ],
+  "windowTitle": "ReMatter · Dashboard",
+  "destination": "detailScreen",
+  "method": "method.4dm",
+  "pages": [
+    {
+      "objects": {}
+    },
+    {
+      "objects": {
+        "title": {
+          "type": "text",
+          "left": 24,
+          "top": 14,
+          "width": 400,
+          "height": 34,
+          "text": "Dashboard",
+          "fontSize": 24,
+          "fontWeight": "bold"
+        },
+        "subtitle": {
+          "type": "text",
+          "left": 24,
+          "top": 50,
+          "width": 1000,
+          "height": 20,
+          "text": "Totals are computed from the current records. Forecasts come from the public Open-Meteo API.",
+          "fontSize": 13,
+          "stroke": "#5B6470"
+        },
+        "kpiLabelLots": {
+          "type": "text",
+          "left": 24,
+          "top": 86,
+          "width": 160,
+          "height": 18,
+          "text": "Recovered lots",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "kpiLots": {
+          "type": "input",
+          "left": 24,
+          "top": 104,
+          "width": 160,
+          "height": 28,
+          "dataSource": "Form.kpi.lots",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "kpiLabelStock": {
+          "type": "text",
+          "left": 204,
+          "top": 86,
+          "width": 160,
+          "height": 18,
+          "text": "In stock",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "kpiStock": {
+          "type": "input",
+          "left": 204,
+          "top": 104,
+          "width": 160,
+          "height": 28,
+          "dataSource": "Form.kpi.stock",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "kpiLabelReserved": {
+          "type": "text",
+          "left": 384,
+          "top": 86,
+          "width": 160,
+          "height": 18,
+          "text": "Reserved (open)",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "kpiReserved": {
+          "type": "input",
+          "left": 384,
+          "top": 104,
+          "width": 160,
+          "height": 28,
+          "dataSource": "Form.kpi.reserved",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "kpiLabelDispatched": {
+          "type": "text",
+          "left": 564,
+          "top": 86,
+          "width": 160,
+          "height": 18,
+          "text": "Dispatched",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "kpiDispatched": {
+          "type": "input",
+          "left": 564,
+          "top": 104,
+          "width": 160,
+          "height": 28,
+          "dataSource": "Form.kpi.dispatched",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "kpiLabelFree": {
+          "type": "text",
+          "left": 744,
+          "top": 86,
+          "width": 160,
+          "height": 18,
+          "text": "Free to reserve",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "kpiFree": {
+          "type": "input",
+          "left": 744,
+          "top": 104,
+          "width": 160,
+          "height": 28,
+          "dataSource": "Form.kpi.free",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "kpiLabelCO2": {
+          "type": "text",
+          "left": 924,
+          "top": 86,
+          "width": 160,
+          "height": 18,
+          "text": "CO2e avoided (if reused)",
+          "fontSize": 11,
+          "stroke": "#5B6470"
+        },
+        "kpiCO2": {
+          "type": "input",
+          "left": 924,
+          "top": 104,
+          "width": 160,
+          "height": 28,
+          "dataSource": "Form.kpi.co2",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "materialsHeading": {
+          "type": "text",
+          "left": 24,
+          "top": 150,
+          "width": 600,
+          "height": 20,
+          "text": "By material",
+          "fontWeight": "bold"
+        },
+        "materialList": {
+          "type": "listbox",
+          "left": 24,
+          "top": 172,
+          "width": 1040,
+          "height": 190,
+          "listboxType": "collection",
+          "dataSource": "Form.materials",
+          "currentItemSource": "Form.currentMaterial",
+          "rowHeight": "24px",
+          "resizingMode": "legacy",
+          "columns": [
+            {
+              "name": "colMatName",
+              "dataSource": "This.name",
+              "width": 380,
+              "minWidth": 240,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrMatName",
+                "text": "Material"
+              }
+            },
+            {
+              "name": "colMatLots",
+              "dataSource": "This.lots",
+              "width": 80,
+              "minWidth": 60,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrMatLots",
+                "text": "Lots"
+              }
+            },
+            {
+              "name": "colMatTonnes",
+              "dataSource": "This.tonnesLabel",
+              "width": 150,
+              "minWidth": 110,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrMatTonnes",
+                "text": "In stock"
+              }
+            },
+            {
+              "name": "colMatFree",
+              "dataSource": "This.freeLabel",
+              "width": 150,
+              "minWidth": 110,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrMatFree",
+                "text": "Free"
+              }
+            },
+            {
+              "name": "colMatCO2",
+              "dataSource": "This.co2Label",
+              "width": 170,
+              "minWidth": 130,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrMatCO2",
+                "text": "CO2e avoided"
+              }
+            }
+          ]
+        },
+        "projectsHeading": {
+          "type": "text",
+          "left": 24,
+          "top": 378,
+          "width": 700,
+          "height": 20,
+          "text": "Demolition projects",
+          "fontWeight": "bold"
+        },
+        "projectList": {
+          "type": "listbox",
+          "left": 24,
+          "top": 400,
+          "width": 1040,
+          "height": 170,
+          "listboxType": "collection",
+          "dataSource": "Form.projects",
+          "currentItemSource": "Form.currentProject",
+          "rowHeight": "24px",
+          "resizingMode": "legacy",
+          "columns": [
+            {
+              "name": "colPCode",
+              "dataSource": "This.code",
+              "width": 130,
+              "minWidth": 110,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrPCode",
+                "text": "Code"
+              }
+            },
+            {
+              "name": "colPName",
+              "dataSource": "This.name",
+              "width": 260,
+              "minWidth": 180,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrPName",
+                "text": "Project"
+              }
+            },
+            {
+              "name": "colPCity",
+              "dataSource": "This.city",
+              "width": 110,
+              "minWidth": 90,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrPCity",
+                "text": "City"
+              }
+            },
+            {
+              "name": "colPStatus",
+              "dataSource": "This.status",
+              "width": 100,
+              "minWidth": 80,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrPStatus",
+                "text": "Status"
+              }
+            },
+            {
+              "name": "colPLots",
+              "dataSource": "This.lots",
+              "width": 70,
+              "minWidth": 60,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrPLots",
+                "text": "Lots"
+              }
+            },
+            {
+              "name": "colPForecast",
+              "dataSource": "This.forecast",
+              "width": 380,
+              "minWidth": 200,
+              "enterable": false,
+              "truncateMode": "none",
+              "header": {
+                "name": "hdrPForecast",
+                "text": "Last stored forecast (7 days)"
+              }
+            }
+          ]
+        },
+        "forecastLine": {
+          "type": "input",
+          "left": 24,
+          "top": 580,
+          "width": 1040,
+          "height": 40,
+          "dataSource": "Form.forecastLine",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        },
+        "refreshForecastButton": {
+          "type": "button",
+          "left": 24,
+          "top": 630,
+          "width": 230,
+          "height": 28,
+          "text": "Refresh forecast",
+          "method": "ObjectMethods/refreshForecastButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "exportButton": {
+          "type": "button",
+          "left": 270,
+          "top": 630,
+          "width": 210,
+          "height": 28,
+          "text": "Export summary PDF…",
+          "method": "ObjectMethods/exportButton.4dm",
+          "events": [
+            "onClick"
+          ]
+        },
+        "closeDashButton": {
+          "type": "button",
+          "left": 974,
+          "top": 630,
+          "width": 90,
+          "height": 28,
+          "text": "Close",
+          "action": "cancel"
+        },
+        "statusText": {
+          "type": "input",
+          "left": 24,
+          "top": 676,
+          "width": 1040,
+          "height": 22,
+          "dataSource": "Form.statusMessage",
+          "stroke": "#1F4E79",
+          "dataSourceTypeHint": "text",
+          "enterable": false,
+          "borderStyle": "none"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+[PASS] seed.first-launch success=True seeded=True 
+[PASS] seed.counts lots=8 reservations=4 passports=1
+[PASS] seed.idempotent second ensure seeded=False lots=8
+[PASS] acceptance.free-before free=2.4
+[PASS] acceptance.reserve error= reference=RSV-2026-00005
+[PASS] acceptance.free-after free=1.4
+[PASS] acceptance.one-new-row reservations=5
+[PASS] acceptance.audit-row audit rows for RSV-2026-00005
+[PASS] idempotent.replay replayed=True
+[PASS] idempotent.no-duplicate reservations=5
+[PASS] limit.over-allocation-refused error=Only 1.400 t of lot LOT-2026-0113 are available; 3.000 t were requested.
+[PASS] input.zero-refused error=Enter a quantity greater than zero.
+[PASS] input.negative-refused error=Enter a quantity greater than zero.
+[PASS] input.missing-key-refused error=The reservation has no request key.
+[PASS] input.unknown-buyer-refused error=The buyer no longer exists.
+[PASS] status.quarantine-refused error=Lot LOT-2026-0110 cannot take reservations (status Quarantined).
+[PASS] status.dispatch error=
+[PASS] status.dispatched-is-terminal error=Reservation RSV-2026-00005 is Dispatched; it cannot be changed to Cancelled.
+[PASS] status.dispatch-keeps-stock-out free=1.4
+[PASS] cancel.reserve-before free=1.3
+[PASS] cancel.releases-stock free=1.8
+[PASS] passport.seed-reused number=MP-2026-000001
+[PASS] passport.issue-reserved number=MP-2026-000002
+[PASS] passport.idempotent number=MP-2026-000002
+[PASS] passport.cancelled-refused error=A passport needs a Reserved or Dispatched reservation; RSV-2026-00003 is Cancelled.
+[PASS] report.tonnes-total report=21.5 direct=21.5
+[PASS] report.co2-total report=19400 direct=19400
+[PASS] report.reserved-total report=2.3 direct=2.3
+[PASS] report.dispatched-total report=5 direct=5
+[PASS] report.available-equals-stock-minus-held available=14.2
+[PASS] api.parse-fixture summary={"days":7,"dryDays":3,"totalPrecipitationMm":38.4,"maxTemperatureC":11.2,"firstDate":"2026-12-27","lastDate":"2027-01-02","timezone":"Europe/Amsterdam"}
+[PASS] api.invalid-json-refused error=The Open-Meteo response is not valid JSON.
+[PASS] api.mismatched-series-refused error=The Open-Meteo daily series do not have the same length.
+[PASS] api.missing-daily-refused error=The Open-Meteo response has no daily block.
+[PASS] prefs.defaults appearance=system
+[PASS] prefs.round-trip saved=True
+[PASS] prefs.invalid-refused error=Appearance must be System, Light or Dark.
+[PASS] prefs.damaged-warns warning=The preferences file could not be read, so the defaults are in use.
+[PASS] tutorial.steps steps=6
+[PASS] tutorial.clamps-start step=1
+[PASS] tutorial.next step=2
+[PASS] tutorial.skip completed=True
+[PASS] tutorial.replay step=1
+[PASS] tutorial.finishes step=6
+[PASS] persist.written reference=RSV-2026-00007
+TEST_ALL_PASSED fresh checks=45

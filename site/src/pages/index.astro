@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Overview" current="overview">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Featured application · native 4D 21.3 LTS</p>
+        <h1>ReMatter: reuse materials, keep the record straight</h1>
+        <p class="lead">A desktop back-office for a circular construction-materials exchange. It shows the tonnage that is really free after reservations, stops double allocation, issues material passports and reports the CO2e avoided by reuse.</p>
+        <div class="actions">
+          <a class="button primary" href={`${base}workflows/`}>See a reservation step by step</a>
+          <a class="button" href={`${base}downloads/ReMatter-brochure.pdf`}>Download the brochure (PDF)</a>
+        </div>
+      </div>
+      <img src={`${base}images/openrouter-hero-16x9.webp`} alt="Flat illustration of reclaimed timber, a steel beam and clay bricks arranged in a loop with reuse arrows" width="1344" height="768" />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What the coordinator does</h2>
+      <div class="cards">
+        <article class="card"><h3>Reserve without double allocation</h3><p>Every reservation re-reads the lot inside a transaction. A request above the free tonnage is refused and says how much is free.</p></article>
+        <article class="card"><h3>Dispatch or cancel cleanly</h3><p>Reserved tonnage can be marked as dispatched or cancelled. Cancelling returns the tonnage to the lot in the same transaction.</p></article>
+        <article class="card"><h3>Issue a material passport</h3><p>One passport per reservation, with a snapshot of lot, grade, project, buyer and emission factor. Issuing again reuses the same number.</p></article>
+        <article class="card"><h3>Read the reuse impact</h3><p>Totals, materials and projects come from the records. The CO2e figures use placeholder factors until an approved dataset is loaded.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Built as a native 4D application</h2>
+      <p class="lead">Desktop windows, an ORDA catalog, transactions with rollback, the built-in HTTP client and the classic printing engine. No web server, no browser-based interface.</p>
+      <div class="stats">
+        <div class="stat"><strong>10</strong><span>tables, 7 relations and 16 indexes in the catalog</span></div>
+        <div class="stat"><strong>0</strong><span>compile errors and warnings (both targets)</span></div>
+        <div class="stat"><strong>45 / 45</strong><span>acceptance checks passed on fresh data</span></div>
+        <div class="stat"><strong>5 / 5</strong><span>checks passed after close and reopen</span></div>
+        <div class="stat"><strong>1</strong><span>live forecast request, stored with its provenance</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Screens from the running application</h2>
+      <p class="lead">Captured from the 4D GUI on macOS, one window at a time, from a disposable copy of the project.</p>
+      <div class="shots">
+        <figure><img src={`${base}screenshots/runtime-workspace.png`} alt="Workspace window with the lot list, the inspector for LOT-2026-0101 and its reservations" loading="lazy" /><figcaption>Workspace: lots with free tonnage, inspector, reservations and actions.</figcaption></figure>
+        <figure><img src={`${base}screenshots/runtime-reservation.png`} alt="Reservation dialog for LOT-2026-0113 with buyer, quantity and free tonnage" loading="lazy" /><figcaption>Reservation: buyer, quantity in tonnes and the free tonnage before saving.</figcaption></figure>
+        <figure><img src={`${base}screenshots/runtime-dashboard.png`} alt="Dashboard with totals, materials and demolition projects" loading="lazy" /><figcaption>Dashboard: totals from the records, materials, projects and forecasts.</figcaption></figure>
+        <figure><img src={`${base}screenshots/runtime-tutorial.png`} alt="Guided tutorial window, step 1 of 6" loading="lazy" /><figcaption>Guided tutorial: six steps through the acceptance scenario.</figcaption></figure>
+        <figure><img src={`${base}screenshots/runtime-preferences.png`} alt="Preferences dialog with appearance, startup window, accent and density" loading="lazy" /><figcaption>Preferences: stored outside the business data.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Documents it produces</h2>
+      <p class="lead">Both samples were printed by the application from its records and checked by text extraction and by rendering.</p>
+      <div class="downloads">
+        <a href={`${base}downloads/passport-MP-2026-000001.pdf`}>Material passport (sample)<small>One A4 page, provenance of a dispatched reservation</small></a>
+        <a href={`${base}downloads/inventory-summary.pdf`}>Inventory and reuse summary (sample)<small>One A4 page, totals by material and project</small></a>
+        <a href={`${base}downloads/ReMatter-brochure.pdf`}>Brochure<small>Three A4 pages: cover and two inside pages</small></a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="note"><strong>Honest scope.</strong> The emission factors are labelled placeholders, not a published dataset. The appearance, accent and density preferences are saved but not yet applied. There is no authentication. The list of limits is in the repository (<code>docs/limitations.md</code>), and the evidence behind each claim is on the <a href={`${base}evidence/`}>evidence page</a>.</div>
+    </div>
+  </section>
+</Base>

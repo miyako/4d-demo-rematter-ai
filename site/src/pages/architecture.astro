@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Architecture" current="architecture">
+  <section>
+    <div class="wrap">
+      <p class="eyebrow">How it is built</p>
+      <h1>Records first, screens second</h1>
+      <p class="lead">Business rules live in entity classes and services. Windows only call them, so the same rules run in the tests, the printed documents and the screens.</p>
+      <div class="cards">
+        <article class="card"><h3>Schema</h3><p>A 4D catalog with ten tables. Relations and indexes are validated against the 4D DTD, and the UUIDs are checked for duplicates.</p></article>
+        <article class="card"><h3>Transactions</h3><p>Lot or reservation locked, rules checked inside the lock, rows and audit written together, then validate or cancel.</p></article>
+        <article class="card"><h3>External data</h3><p>One forecast request on user action. Every result is stored with its URL, time and status; a failure is stored too.</p></article>
+        <article class="card"><h3>Documents</h3><p>Printer forms filled from the records, printed to PDF. Passports keep a snapshot of their issue date.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Domain model</h2>
+      <table>
+        <thead><tr><th>Table</th><th>Holds</th><th>Relations</th></tr></thead>
+        <tbody>
+          <tr><td>Material</td><td>Catalogue of material types</td><td>—</td></tr>
+          <tr><td>EmissionFactor</td><td>Versioned factor per material (placeholders shipped)</td><td>to Material</td></tr>
+          <tr><td>Project</td><td>Demolition projects and their site coordinates</td><td>—</td></tr>
+          <tr><td>Lot</td><td>Recovered lots, grade, bay, status, tonnes</td><td>to Project, Material, EmissionFactor</td></tr>
+          <tr><td>Buyer</td><td>Buyers and their city</td><td>—</td></tr>
+          <tr><td>Reservation</td><td>Tonnes held for a buyer, with status and request key</td><td>to Lot, Buyer</td></tr>
+          <tr><td>Passport</td><td>Issued passport and its snapshot</td><td>to Reservation</td></tr>
+          <tr><td>ExternalSnapshot</td><td>Forecast results and their provenance</td><td>—</td></tr>
+          <tr><td>AuditEvent</td><td>History of status changes and issues</td><td>—</td></tr>
+          <tr><td>AppState</td><td>Seed marker (seedVersion)</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <p style="color:#5b6470;font-size:15px;margin-top:10px">The full catalog, the constraints and the reasons are in <code>docs/architecture.md</code>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Layers</h2>
+      <table>
+        <thead><tr><th>Layer</th><th>Where</th><th>Role</th></tr></thead>
+        <tbody>
+          <tr><td>Entity classes</td><td><code>Classes/LotEntity</code>, <code>ReservationEntity</code></td><td>Computed tonnage and CO2e; lifecycle rule</td></tr>
+          <tr><td>Services</td><td><code>ReservationService</code>, <code>PassportService</code>, <code>SeedService</code>, <code>ReportService</code></td><td>Transactions, numbering, snapshots, totals</td></tr>
+          <tr><td>Integration</td><td><code>OpenMeteoClient</code>, <code>WeatherService</code></td><td>HTTP request, validation, provenance</td></tr>
+          <tr><td>Documents</td><td><code>DocumentService</code> with <code>PassportPrint</code> and <code>SummaryPrint</code></td><td>Printed PDFs from persisted values</td></tr>
+          <tr><td>Windows</td><td>Workspace, Reservation, Dashboard, Preferences, Tutorial</td><td>Form and object methods that call the services</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Lessons from building the printed documents</h2>
+      <div class="note"><p style="margin:0">Text objects bound to a value print their static text, and the printer form method did not receive the print data under tool4d. The working design binds input objects to process variables that the service sets just before <code>Print form</code>. Each document has its own printing job, so two documents never share one PDF file. The details are in <code>docs/architecture.md</code>, section 8.</p></div>
+    </div>
+  </section>
+</Base>
