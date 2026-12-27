@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Brochure" current="brochure">
+<Base search="Brochure for ReMatter as a web page: cover illustration, main benefits, a plain statement of scope, and where the printed brochure is kept in the repository. Also called a product flyer." title="Brochure" current="brochure">
   <section>
     <div class="wrap hero-grid">
       <div>
@@ -17,7 +17,7 @@ const base = import.meta.env.BASE_URL;
           <li>Weather forecasts for demolition planning, stored with their source.</li>
         </ul>
         <div class="actions">
-          <a class="button primary" href={`${base}downloads/ReMatter-brochure.pdf`}>Download the brochure (PDF)</a>
+          <span class="button primary">PDF: docs/brochure/ReMatter-brochure.pdf</span>
           <a class="button" href={`${base}workflows/`}>See the workflow</a>
         </div>
       </div>

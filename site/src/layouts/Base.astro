@@ -7,7 +7,7 @@ interface Props {
   current: string;
 }
 
-const { title, description = 'ReMatter: a native 4D desktop application for a circular construction-materials exchange.', current } = Astro.props;
+const { title, description = 'ReMatter: a native 4D desktop application for a circular construction-materials exchange.', current, search = 'ReMatter: a native 4D desktop application for a circular construction-materials exchange.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const links = [
   { href: '/', label: 'Overview', key: 'overview' },
@@ -25,6 +25,7 @@ const links = [
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title} · ReMatter</title>
+    <meta name="claude:search" content={search} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>

@@ -1,69 +1,83 @@
-# Trial card: ReMatter 4D back-office MVP
+# Trial card and notes: ReMatter 4D back-office MVP
 
-Trial ID: `REMATTER-01` (self-timed; see "Deadline" for what that means)
+Trial ID: `REMATTER-01`. Self-timed: no external controller ran, so this is not a controller-enforced,
+hard-limited trial. The 240-minute budget was tracked against the wall clock.
 
-## Brief and acceptance result
+## Result
+
+- Status: **complete for the core workflow and the gates listed in README.md**. Not production-ready.
+- Tested source: commit `bfc1c1a`. The later commit adds documentation, the site build configuration and the README.
+- Gates: compile 0 errors and 0 warnings; acceptance 45 of 45 on fresh data; 5 of 5 after reopen; printed
+  documents written (one A4 page each); one live Open-Meteo request stored with provenance; five GUI windows captured.
+- Not done: GUI clicks, Windows and other 4D builds, concurrency testing, printing on paper, user and 4D developer
+  review (pending: none has taken place yet), the four-hour budget was not reached, and localisation resources.
+
+## Brief and acceptance result (as written before the build)
 
 - Brief: [BRIEF.md](BRIEF.md), ReMatter, a circular construction-materials exchange.
-  The four-hour challenge prompt in `INSTRUCTIONS.md` is applied to this brief.
-- Observable acceptance result (the scenario the tests and the screenshots check):
-  1. On a clean first launch the **Workspace** window opens with synthetic lots and their
-     available tonnage, without any setup step.
-  2. Reserving 1.0 t of lot `LOT-2026-0113` (2.4 t available) for a buyer leaves 1.4 t
-     available, creates one reservation, and writes an audit event, all in one transaction.
-  3. Requesting more than the available tonnage (for example 3.0 t) is rejected with the
-     available quantity in the message. No reservation or audit record is created.
-  4. A second launch does not duplicate seeded rows and keeps user-created records.
-  5. A reserved lot yields a Material Passport PDF generated from persisted data.
-  6. The Dashboard totals equal the sums computed directly from the records.
+- Observable acceptance result, tested by `TEST_Run`:
+  1. On a clean first launch the Workspace opens with synthetic lots and their free tonnage.
+  2. Reserving 1.0 t of LOT-2026-0113 (2.4 t free) leaves 1.4 t free, creates one reservation and one audit row.
+  3. Requesting 3.0 t is refused with the free quantity in the message; nothing is written.
+  4. A second launch does not duplicate seeded rows; reopened data is correct.
+  5. A reserved lot yields a material passport PDF from persisted data.
+  6. Dashboard totals equal the sums computed from the records.
 
-## Operator and workflow
+## Operator, workflow and deferred scope
 
-- Operator: yard and inventory coordinator at a recovery company.
-- Daily workflow: see which recovered lots are available, reserve tonnage for a buyer without
-  double allocation, dispatch or cancel reservations, issue a material passport, and
-  report reuse impact (CO2e avoided) by project and material.
-- Actual user: the repository owner (Keisuke Miyako). 4D developer reviewer: none yet (pending).
-
-## Deliberately deferred scope
-
-Authentication and multi-user roles, weighbridge or scale integration, invoicing, a real
-emission-factor dataset (the factors shipped are labelled illustrative placeholders),
-geocoding through OpenStreetMap, charts, saved searches, Hero animation, Web Area, and
-localisation beyond English. See `docs/limitations.md` once written.
+- Operator: a yard and inventory coordinator. Daily work: see free lots, reserve for buyers, dispatch or cancel,
+  issue passports, report reuse impact.
+- Actual user: the repository owner. 4D developer reviewer: none yet.
+- Deferred: authentication and roles, scale or weighbridge integration, invoicing, an approved emission-factor dataset,
+  OpenStreetMap geocoding, charts, saved searches, applying appearance preferences, XLIFF localisation, Hero animation,
+  Web Area. See `docs/limitations.md`.
 
 ## Interaction concept
 
-- Chosen: **Yard workspace** (master-detail). A lot list with search, a detail inspector for
-  the selected lot, and its reservations in a second list. Actions sit next to the record they
-  change. Why: the acceptance path is one lot, one buyer and one quantity, so the operator
-  never leaves the screen where the stock is shown.
-- Rejected: **Matching board** (Kanban lanes Graded, Stored, Reserved, Dispatched with drag and
-  drop). It shows lifecycle at a glance, but drag-and-drop needs custom pasteboard handling,
-  it hides the quantity check that prevents over-allocation, and it needs more forms before
-  the acceptance path can be proved.
+- Chosen: **Yard workspace** (master-detail). Rejected: **Matching board** (Kanban lanes with drag and drop). Reasons in
+  `docs/architecture.md`, section 6.
 
 ## Environment and skillset
 
-- Skillset: `miyako/skills` at commit `e0f2ad7` (main, 2026-12-26), read from a scratch clone
-  outside this repository. Skill reading order: `create-new-application-from-brief`,
-  `4dcli`, `4dproject`, `4dcatalog`, `4dorda`, `4dstartup`, `4dform`, `4dlang` (pitfalls).
-- 4D: 4D 21.3 LTS build 100719 (`tool4d` reports `21.3 build 21.100719`).
-  `compatibilityVersion` 2103, `tokenizedText` false.
-- Workspace: this repository. Runtime and GUI runs use disposable copies under `/private/tmp`,
-  outside protected folders, so macOS privacy prompts do not block a headless or GUI start.
-- Generation constraints: no coding or design delegated to other agents; no text-generation
-  models used; image generation only through the OpenRouter `generate-image` tool, within
-  the default cap of three calls and no retries (see `docs/assets.md`).
+- Skillset: `miyako/skills` at commit `e0f2ad7` (main, 2026-12-26), read from a scratch clone outside this repository.
+- 4D 21.3 LTS build 100719 (`tool4d` reports `21.3 build 21.100719`), `compatibilityVersion` 2103, `tokenizedText` false.
+- Images: OpenRouter `generate-image`, model `recraft/recraft-v4.1`, three calls at USD 0.035 each. The spend cap of
+  three calls with no retries was the default in the challenge rules. The user's permission to use OpenRouter was
+  taken as approval of that default.
+- Runtime and GUI runs used disposable copies under `/private/tmp`, outside protected folders.
+- No coding or design was delegated to other agents. No text-generation model was used for the work.
 
-## Deadline
+## Attempts and what they taught
 
-- No external controller is running, so this is not a controller-enforced, hard-limited
-  trial. It is self-timed against the four-hour challenge budget (14,400 s).
-- Start: 2026-12-27 08:39:12 JST (request 2). Budget end: 12:39 JST.
-- Elapsed time and token use are recorded in `README.md`, section "Build log".
+Full table: `docs/evidence/README.md`. The main lessons, recorded for skill feedback (proposals only, see below):
+
+1. Under tool4d the printer form method runs, but `FORM Event.code` is empty and `Form` does not carry the print
+   data. Printing values through the form method failed, so the working design binds input objects to process
+   variables set just before `Print form`.
+2. Text objects with a `dataSource` print their static text; input objects bound to a variable print the value.
+3. `Storage` only accepts shared objects; `OBJECT SET TITLE` on a printer form did not reach the page.
+4. Object-based drop-down indexes are 0-based.
+5. `String(Current date; ISO date)` adds a time part in 4D 21, so helpers were written for timestamps and dates.
+6. The number picture `0.0000` is too narrow for two-digit coordinates; use `#0.0000`.
+7. Project names beginning with `_` are reserved by the artifact server (Astro's default `_astro` folder had to be renamed).
+
+## Skill feedback (proposals only; nothing was changed in `miyako/skills`)
+
+- For `4dform`/`4dlang`: document that printer form methods may run without the `On Printing Detail` event context under
+  tool4d, and show the process-variable pattern for printed values.
+- For `4dform`: note that text objects with `dataSource` print their static text.
+- For `4dlang`: note that `ISO date` on a date value includes a time part in 4D 21.
+- For the challenge skill: state how a self-timed run without a controller should be labelled and tracked.
+
+These are evidence-linked proposals. They were not applied, as the skill rules require an authorized checkout of
+`miyako/skills`.
+
+## Timing and tokens
+
+- Request 2 started at 08:39:12 JST; the tested source was committed at 09:27 JST; the artifact was created at about 09:30 JST.
+- Context window in use at 09:31 JST: 743,259 of 1,000,000 tokens (74%), from the session usage tool.
+- Harness counter: 15,000,000 at session start, 14,505,119 at about 09:11 JST.
 
 ## Evidence location
 
-- `docs/evidence/`, with the prefixes `runtime-`, `preview-`, `final-` and `attempt-`
-  (see the create-new-application-from-brief evidence-naming reference).
+- `docs/evidence/` (index and results), `docs/samples/` (PDFs), `docs/brochure/` (brochure), `docs/assets/` (images).

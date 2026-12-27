@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Evidence" current="evidence">
+<Base search="Evidence page for ReMatter: compile, acceptance, close-and-reopen, live forecast and printed-document gates with their results, the runtime windows checked, what was not tested, and the build's work-time and token log. Also called a test report or verification summary." title="Evidence" current="evidence">
   <section>
     <div class="wrap">
       <p class="eyebrow">What was run</p>
@@ -11,11 +11,11 @@ const base = import.meta.env.BASE_URL;
       <table>
         <thead><tr><th>Gate</th><th>How it was run</th><th>Result</th><th>File</th></tr></thead>
         <tbody>
-          <tr><td>Compile</td><td>tool4d, <code>Compile project</code> for two targets</td><td>0 errors, 0 warnings</td><td><a href={`${base}evidence/final-compile.json`}>final-compile.json</a></td></tr>
-          <tr><td>Acceptance, fresh data</td><td>tool4d, <code>TEST_Run</code> on a new data file</td><td>45 of 45 checks passed</td><td><a href={`${base}evidence/final-acceptance-fresh.json`}>final-acceptance-fresh.json</a></td></tr>
-          <tr><td>Close and reopen</td><td>Second process on the same data file</td><td>5 of 5 checks passed</td><td><a href={`${base}evidence/final-acceptance-reopen.json`}>final-acceptance-reopen.json</a></td></tr>
-          <tr><td>Live forecast</td><td>One request to Open-Meteo from the runtime</td><td>7 days, 3 dry days, stored with provenance</td><td><a href={`${base}evidence/final-weather-live.json`}>final-weather-live.json</a></td></tr>
-          <tr><td>Printed documents</td><td>tool4d, <code>TEST_PDF</code></td><td>Passport and summary written, one A4 page each</td><td><a href={`${base}downloads/passport-MP-2026-000001.pdf`}>passport sample</a></td></tr>
+          <tr><td>Compile</td><td>tool4d, <code>Compile project</code> for two targets</td><td>0 errors, 0 warnings</td><td><code>docs/evidence/final-compile.json</code></td></tr>
+          <tr><td>Acceptance, fresh data</td><td>tool4d, <code>TEST_Run</code> on a new data file</td><td>45 of 45 checks passed</td><td><code>docs/evidence/final-acceptance-fresh.json</code></td></tr>
+          <tr><td>Close and reopen</td><td>Second process on the same data file</td><td>5 of 5 checks passed</td><td><code>docs/evidence/final-acceptance-reopen.json</code></td></tr>
+          <tr><td>Live forecast</td><td>One request to Open-Meteo from the runtime</td><td>7 days, 3 dry days, stored with provenance</td><td><code>docs/evidence/final-weather-live.json</code></td></tr>
+          <tr><td>Printed documents</td><td>tool4d, <code>TEST_PDF</code></td><td>Passport and summary written, one A4 page each</td><td><code>docs/samples/passport-MP-2026-000001.pdf</code></td></tr>
           <tr><td>First window and states</td><td>Real 4D GUI, window captured by process id</td><td>Workspace, reservation, dashboard, tutorial, preferences</td><td><a href={`${base}screenshots/runtime-workspace.png`}>runtime-workspace.png</a></td></tr>
         </tbody>
       </table>
@@ -41,7 +41,7 @@ const base = import.meta.env.BASE_URL;
     <div class="wrap">
       <h2>Build log</h2>
       <p class="lead">Work time and token use for this build, as recorded in the repository's README.</p>
-      <p>See the table in <a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/README.md#build-log">README.md, section Build log</a>.</p>
+      <p>See the table in <code>README.md</code>, section Build log.</p>
     </div>
   </section>
 </Base>
