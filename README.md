@@ -10,9 +10,9 @@ demonstration, not a production system. See [docs/limitations.md](docs/limitatio
 
 ## Links
 
-- **Featured site (Astro)**: artifact *ReMatter · featured site (4D 21.3 LTS)*, https://claude.ai/artifact/UMTAiousT1FoXuGpEhsB18.
-  It is created and pinned in the owner's sidebar, and it is private to the owner. The live page asks for sign-in,
-  so it is not public. Source: [site/](site/).
+- **Public site (GitHub Pages)**: https://miyako.github.io/4d-demo-rematter-ai/. Built and deployed by `.github/workflows/pages.yml` on each push to `main` that changes `site/`. Source: [site/](site/).
+- **Featured site (artifact)**: *ReMatter · featured site (4D 21.3 LTS)*, https://claude.ai/artifact/UMTAiousT1FoXuGpEhsB18.
+  It is created and pinned in the owner's sidebar, and it is private to the owner. The live page asks for sign-in.
 - **Brochure** (PDF, three A4 pages): [docs/brochure/ReMatter-brochure.pdf](docs/brochure/ReMatter-brochure.pdf). HTML source beside it.
 - **Sample documents**: [material passport](docs/samples/passport-MP-2026-000001.pdf) and [inventory and reuse summary](docs/samples/inventory-summary.pdf), one A4 page each.
 - **Evidence index**: [docs/evidence/README.md](docs/evidence/README.md), with the gate results, runtime screenshots and the attempts that failed.
@@ -101,11 +101,11 @@ Image generation: three OpenRouter calls (`recraft/recraft-v4.1`, USD 0.035 each
 | `TRIAL-NOTES.md` | Trial card, results, attempts and skill feedback. |
 
 Commits: `17f6311` project baseline and trial card, `bfc1c1a` tested application, evidence, documentation and site,
-and the commit that adds this README. Nothing has been pushed.
+the README and site commit, and `a0a866a` (GitHub Pages workflow). All are on `origin/main`.
 
 ## Notes
 
-- **Git**: the commits are local. The repository on GitHub is public, so pushing would publish this work. Nothing has been pushed.
-- **Publishing**: the site is an artifact, which is private to the owner. It is not on the public web; GitHub Pages is not set up.
+- **Git**: `main` is pushed to `origin` (https://github.com/miyako/4d-demo-rematter-ai, public). The Pages workflow commit is `a0a866a`.
+- **Publishing**: the featured site is public on GitHub Pages and also exists as a private artifact (owner only).
 - **AI-generated images**: the hero, brochure cover and material tiles come from OpenRouter (`recraft/recraft-v4.1`). They contain no text and no logos.
 - **Data**: all business data is synthetic. Emission factors are labelled placeholders. Weather data comes from Open-Meteo.com, whose terms apply.
