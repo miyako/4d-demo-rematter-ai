@@ -2,7 +2,10 @@
 // The passport stores a snapshot of its provenance at the moment it is issued (snapshotJSON).
 // A snapshot is justified here because a passport handed to a buyer must still show the lot,
 // grade and emission factor that were true at issue, even after the lot changes later.
+property faultPoint : Text
+
 Class constructor()
+	This.faultPoint:="" // test seam: only TEST_Failures sets it
 
 // Issues the passport for a reservation that is Reserved or Dispatched. If a passport already
 // exists for it, that passport is returned and nothing is written (idempotent).
@@ -42,10 +45,16 @@ Function issue($reservationID : Integer) : Object
 					$passport.snapshotJSON:=JSON Stringify(This._snapshot($reservation))
 					$status:=$passport.save()
 					If ($status.success)
+						If (This.faultPoint="passport-after-first-save")
+							throw(90201; "Injected test failure after the first passport save")
+						End if
 						$passport.passportNumber:="MP-"+String(Year of(Current date); "0000")+"-"+String($passport.ID; "000000")
 						$status:=$passport.save()
 					End if
 					If ($status.success)
+						If (This.faultPoint="passport-before-audit")
+							throw(90202; "Injected test failure before the passport audit row")
+						End if
 						$status:=cs.AuditService.new().record("Passport"; $passport.passportNumber; "Issued"; "Material passport for "+$reservation.reference)
 					End if
 					If ($status.success)

@@ -1,13 +1,16 @@
 // Client for the public Open-Meteo forecast API (https://open-meteo.com, no API key).
 // The request uses the built-in 4D HTTP client. Every failure is returned to the caller with a
 // message; nothing is substituted or invented. Responses are parsed and validated before use.
+property baseURL : Text
+
 Class constructor()
+	This.baseURL:="https://api.open-meteo.com/v1/forecast"
 
 Function forecastURL($latitude : Real; $longitude : Real) : Text
 	var $query : Text
 	$query:="latitude="+String($latitude; "#0.0000")+"&longitude="+String($longitude; "#0.0000")
 	$query:=$query+"&daily=precipitation_sum,temperature_2m_max&timezone=auto&forecast_days=7"
-	return "https://api.open-meteo.com/v1/forecast?"+$query
+	return This.baseURL+"?"+$query
 
 // Fetches the next seven days for one location.
 // Returns {success, error, summary, sourceURL, httpStatus}.

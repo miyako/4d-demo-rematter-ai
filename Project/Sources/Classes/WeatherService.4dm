@@ -1,7 +1,10 @@
 // Stores each forecast request with its provenance (provider, URL, retrieval time, status), so a
 // figure on screen can always be traced back to the call that produced it.
 // The external call runs outside any database transaction; only the snapshot write is saved.
+property baseURL : Text
+
 Class constructor()
+	This.baseURL:=""
 
 Function refresh($projectID : Integer) : Object
 	var $result : Object
@@ -10,6 +13,7 @@ Function refresh($projectID : Integer) : Object
 	var $snapshot : 4D.Entity
 	var $now : Text
 	var $status : Object
+	var $client : cs.OpenMeteoClient
 
 	$result:=New object("success"; False; "error"; ""; "summary"; New object(); "retrievedAt"; "")
 	$project:=ds.Project.get($projectID)
@@ -19,7 +23,11 @@ Function refresh($projectID : Integer) : Object
 	End if
 
 	$now:=App_Stamp
-	$response:=cs.OpenMeteoClient.new().forecast(Num($project.latitude); Num($project.longitude))
+	$client:=cs.OpenMeteoClient.new()
+	If (This.baseURL#"")
+		$client.baseURL:=This.baseURL
+	End if
+	$response:=$client.forecast(Num($project.latitude); Num($project.longitude))
 
 	$snapshot:=ds.ExternalSnapshot.new()
 	$snapshot.provider:="Open-Meteo"

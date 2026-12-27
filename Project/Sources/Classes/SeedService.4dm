@@ -6,7 +6,10 @@
 //
 // All values are invented for this demonstration. Emission factors are labelled as placeholders:
 // they are not taken from a published dataset and must not be used for reporting.
+property faultPoint : Text
+
 Class constructor()
+	This.faultPoint:="" // test seam: only TEST_Failures sets it
 
 // Marker stored in AppState. Change the value only together with a migration plan.
 Function seedKey() : Text
@@ -177,6 +180,9 @@ Function _seedAll() : Object
 			$lots[$row.lot]:=$entity
 		End for each
 
+		If (This.faultPoint="seed-after-lots")
+			throw(90301; "Injected test failure after the lots were written")
+		End if
 		// Reservations: one open, one dispatched, one cancelled, one more open on another project.
 		var $reservation : 4D.Entity
 		$reservation:=ds.Reservation.new()

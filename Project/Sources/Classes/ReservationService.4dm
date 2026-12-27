@@ -2,7 +2,10 @@
 // in one transaction: the lot is locked, its free tonnage is re-read inside the transaction,
 // and either all rows are saved or none is. Results are returned as objects so that the UI
 // and the tests read the same outcome.
+property faultPoint : Text
+
 Class constructor()
+	This.faultPoint:="" // test seam: only TEST_Failures sets it
 
 // Reserves tonnes of one lot for one buyer.
 //   $requestKey makes the call idempotent: a repeated request with the same key returns the
@@ -69,11 +72,17 @@ Function reserve($lotID : Integer; $buyerID : Integer; $tonnes : Real; $requestK
 								$reservation.requestKey:=$requestKey
 								$status:=$reservation.save()
 								If ($status.success)
+									If (This.faultPoint="reserve-after-first-save")
+										throw(90101; "Injected test failure after the first save")
+									End if
 									// The reference is derived from the primary key, so it is saved in a second step.
 									$reservation.reference:="RSV-"+String(Year of(Current date); "0000")+"-"+String($reservation.ID; "00000")
 									$status:=$reservation.save()
 								End if
 								If ($status.success)
+									If (This.faultPoint="reserve-before-audit")
+										throw(90102; "Injected test failure before the audit row")
+									End if
 									$status:=cs.AuditService.new().record("Reservation"; $reservation.reference; "Reserved"; String($tonnes; "###,##0.000")+" t of "+$lot.lotNumber+" for "+$buyer.name)
 								End if
 								If ($status.success)
@@ -143,6 +152,9 @@ Function _changeStatus($reservationID : Integer; $target : Text) : Object
 					End if
 					$status:=$reservation.save()
 					If ($status.success)
+						If (This.faultPoint="status-before-audit")
+							throw(90103; "Injected test failure before the status audit row")
+						End if
 						$status:=cs.AuditService.new().record("Reservation"; $reservation.reference; $target; "Status changed from Reserved to "+$target)
 					End if
 					If ($status.success)
