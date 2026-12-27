@@ -1,0 +1,46 @@
+[PASS] seed.rollback-reported error=The demonstration data could not be loaded; the database was left unchanged.
+[PASS] seed.rollback-no-materials materials=0
+[PASS] seed.rollback-no-lots lots=0
+[PASS] seed.rollback-no-marker markers=0
+[PASS] seed.rollback-no-open-transaction 
+[PASS] seed.retry-after-rollback lots=8
+[PASS] reserve.after-first-save-reported error=The reservation was not saved because of an unexpected error.
+[PASS] reserve.after-first-save-no-row reservations=4
+[PASS] reserve.after-first-save-no-audit audit=1
+[PASS] reserve.after-first-save-stock-unchanged free=2.4
+[PASS] reserve.after-first-save-no-open-transaction 
+[PASS] reserve.retry-creates-one reference=RSV-2026-00006
+[PASS] reserve.before-audit-reported error=The reservation was not saved because of an unexpected error.
+[PASS] reserve.before-audit-no-row reservations=5
+[PASS] reserve.before-audit-no-audit audit=2
+[PASS] reserve.before-audit-no-open-transaction 
+[PASS] reserve.before-audit-retry-creates-one reference=RSV-2026-00008
+[PASS] status.before-audit-reported error=The status was not changed because of an unexpected error.
+[PASS] status.before-audit-still-reserved status=Reserved
+[PASS] status.before-audit-no-audit audit=3
+[PASS] status.before-audit-no-open-transaction 
+[PASS] status.retry-dispatches status=Dispatched
+[PASS] passport.after-first-save-reported error=The passport was not issued because of an unexpected error.
+[PASS] passport.after-first-save-no-row passports=1
+[PASS] passport.after-first-save-no-open-transaction 
+[PASS] passport.retry-issues-one number=MP-2026-000003
+[PASS] passport.before-audit-reported error=The passport was not issued because of an unexpected error.
+[PASS] passport.before-audit-no-row passports=2
+[PASS] passport.before-audit-no-audit audit=5
+[PASS] passport.before-audit-no-open-transaction 
+[PASS] reserve.unknown-lot-refused error=The lot no longer exists.
+[PASS] status.unknown-reservation-refused error=The reservation no longer exists.
+[PASS] passport.unknown-reservation-refused error=The reservation no longer exists.
+[PASS] prefs.write-failure-reported error=The preferences could not be written to /PACKAGE/prefs-blocker.txt/ReMatter/preferences.json.
+[PASS] api.http-400-reported status=400 error=Open-Meteo answered with HTTP 400; no forecast was stored.
+[PASS] api.no-network-reported status=0 error=No response from Open-Meteo. Check the network connection and try again.
+[PASS] weather.known-good-seeded 
+[PASS] weather.no-network-reported error=No response from Open-Meteo. Check the network connection and try again.
+[PASS] weather.no-network-stored-as-error error rows=1
+[PASS] weather.last-good-kept latest=2026-01-01T00:00:00
+[PASS] weather.checked-at-unchanged checkedAt is still empty
+[PASS] weather.bad-project-saved 
+[PASS] weather.http-400-reported error=Open-Meteo answered with HTTP 400; no forecast was stored.
+[PASS] weather.http-400-stored stored=Open-Meteo answered with HTTP 400; no forecast was stored.
+[PASS] all.no-open-transaction 
+TEST_FAILURES_PASSED checks=45

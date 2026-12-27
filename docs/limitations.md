@@ -17,16 +17,24 @@
 
 ## Verification not performed
 
-- No synthetic clicks or GUI click-through. The windows were captured in their opened states, and the
-  actions are verified through the services and the acceptance tests, not by pressing buttons.
-- Compiled-mode checks were done for the whole project (`Compile project`, both targets). Other 4D builds and
-  Windows were not tested.
-- Concurrency was not stress-tested. Locks are used, but the behaviour with several users on one data file
-  has not been measured.
-- The printed PDFs were checked by text extraction and by rendering one page each. They were not printed on
-  paper.
-- The fresh-clone reproduction (clone, open, run with no existing data file) was prepared by design
-  (the seed is code, not a committed data file) but was not executed as a separate clone.
+- **Buttons, menus and list selections.** No test runs a button, menu item or list-selection handler. The
+  services behind them are tested. The glue methods (`WS_*`, `RES_*`, `DASH_*`, `PREF_*`, `TUT_*` and the object
+  methods) are not, except On Load, which ran when the windows were opened for the screenshots.
+- **The On Startup database method.** Every gate ran with `--skip-onstartup`, so the On Startup method never
+  ran. The GUI runs call the start method directly.
+- **Startup variants.** The Dashboard as landing page, a seed failure shown in a window, and a damaged-preferences
+  warning shown in a window are not tested.
+- **Failure paths, partly covered.** `TEST_Failures` tests the rollbacks after partial writes (reservation,
+  status change and passport), the Catch branches of those transactions, seed rollback, missing records, an
+  unwritable preferences folder, an HTTP 400 from Open-Meteo, and no network. Still untested: lock conflicts
+  between users, a failed weather-snapshot save, a failed print job, and the Catch branch inside the forecast
+  client.
+- **Concurrency.** Not stress-tested. Locks are used, but several users on one data file have not been measured.
+- **Other environments.** Only 4D 21.3 LTS build 100719 on macOS was used. Windows and other builds were not
+  tested. The 4dlsp validator was not run; the real compile was the syntax check.
+- **Printed output.** The PDFs were checked by text extraction and by rendering one page each. They were not
+  printed on paper. The PDF gate checks only that the calls succeed.
+- **Fresh clone.** The seed is code, so no data file is committed, but a separate clone was not run.
 
 ## Known issues and workarounds
 
@@ -37,6 +45,7 @@
   nothing.
 - Date and time formatting uses 4D's ISO patterns through `App_Stamp` and `App_Day`, because `ISO date` adds
   a time part in 4D 21 when given a date value.
+- `String(Null)` returns the text `"null"` in 4D 21. Code and tests must test for Null directly.
 
 ## Data
 

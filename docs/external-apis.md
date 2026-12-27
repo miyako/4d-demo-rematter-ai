@@ -39,6 +39,9 @@ dispatches, cancels and issues passports; only the forecast is unavailable.
   2026-12-27 for Rotterdam) and checks the figures, plus three invalid responses.
 - `TEST_Weather` makes one live request from the 4D runtime and stores the snapshot. Its result is in
   `docs/evidence/final-weather-live.json`.
+- `TEST_Failures` covers the error branches: an HTTP 400 from the real API (latitude 999, which the API rejects),
+  no network (a closed local port, reported as "No response"), and a failed forecast stored with its error while
+  the last good forecast stays and the project's check time is unchanged.
 
 ## Not used
 

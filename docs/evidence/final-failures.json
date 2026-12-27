@@ -1,0 +1,233 @@
+{
+	"suite": "failures",
+	"checks": 45,
+	"failed": 0,
+	"passed": true,
+	"items": [
+		{
+			"name": "seed.rollback-reported",
+			"passed": true,
+			"detail": "error=The demonstration data could not be loaded; the database was left unchanged."
+		},
+		{
+			"name": "seed.rollback-no-materials",
+			"passed": true,
+			"detail": "materials=0"
+		},
+		{
+			"name": "seed.rollback-no-lots",
+			"passed": true,
+			"detail": "lots=0"
+		},
+		{
+			"name": "seed.rollback-no-marker",
+			"passed": true,
+			"detail": "markers=0"
+		},
+		{
+			"name": "seed.rollback-no-open-transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "seed.retry-after-rollback",
+			"passed": true,
+			"detail": "lots=8"
+		},
+		{
+			"name": "reserve.after-first-save-reported",
+			"passed": true,
+			"detail": "error=The reservation was not saved because of an unexpected error."
+		},
+		{
+			"name": "reserve.after-first-save-no-row",
+			"passed": true,
+			"detail": "reservations=4"
+		},
+		{
+			"name": "reserve.after-first-save-no-audit",
+			"passed": true,
+			"detail": "audit=1"
+		},
+		{
+			"name": "reserve.after-first-save-stock-unchanged",
+			"passed": true,
+			"detail": "free=2.4"
+		},
+		{
+			"name": "reserve.after-first-save-no-open-transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "reserve.retry-creates-one",
+			"passed": true,
+			"detail": "reference=RSV-2026-00006"
+		},
+		{
+			"name": "reserve.before-audit-reported",
+			"passed": true,
+			"detail": "error=The reservation was not saved because of an unexpected error."
+		},
+		{
+			"name": "reserve.before-audit-no-row",
+			"passed": true,
+			"detail": "reservations=5"
+		},
+		{
+			"name": "reserve.before-audit-no-audit",
+			"passed": true,
+			"detail": "audit=2"
+		},
+		{
+			"name": "reserve.before-audit-no-open-transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "reserve.before-audit-retry-creates-one",
+			"passed": true,
+			"detail": "reference=RSV-2026-00008"
+		},
+		{
+			"name": "status.before-audit-reported",
+			"passed": true,
+			"detail": "error=The status was not changed because of an unexpected error."
+		},
+		{
+			"name": "status.before-audit-still-reserved",
+			"passed": true,
+			"detail": "status=Reserved"
+		},
+		{
+			"name": "status.before-audit-no-audit",
+			"passed": true,
+			"detail": "audit=3"
+		},
+		{
+			"name": "status.before-audit-no-open-transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "status.retry-dispatches",
+			"passed": true,
+			"detail": "status=Dispatched"
+		},
+		{
+			"name": "passport.after-first-save-reported",
+			"passed": true,
+			"detail": "error=The passport was not issued because of an unexpected error."
+		},
+		{
+			"name": "passport.after-first-save-no-row",
+			"passed": true,
+			"detail": "passports=1"
+		},
+		{
+			"name": "passport.after-first-save-no-open-transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "passport.retry-issues-one",
+			"passed": true,
+			"detail": "number=MP-2026-000003"
+		},
+		{
+			"name": "passport.before-audit-reported",
+			"passed": true,
+			"detail": "error=The passport was not issued because of an unexpected error."
+		},
+		{
+			"name": "passport.before-audit-no-row",
+			"passed": true,
+			"detail": "passports=2"
+		},
+		{
+			"name": "passport.before-audit-no-audit",
+			"passed": true,
+			"detail": "audit=5"
+		},
+		{
+			"name": "passport.before-audit-no-open-transaction",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "reserve.unknown-lot-refused",
+			"passed": true,
+			"detail": "error=The lot no longer exists."
+		},
+		{
+			"name": "status.unknown-reservation-refused",
+			"passed": true,
+			"detail": "error=The reservation no longer exists."
+		},
+		{
+			"name": "passport.unknown-reservation-refused",
+			"passed": true,
+			"detail": "error=The reservation no longer exists."
+		},
+		{
+			"name": "prefs.write-failure-reported",
+			"passed": true,
+			"detail": "error=The preferences could not be written to /PACKAGE/prefs-blocker.txt/ReMatter/preferences.json."
+		},
+		{
+			"name": "api.http-400-reported",
+			"passed": true,
+			"detail": "status=400 error=Open-Meteo answered with HTTP 400; no forecast was stored."
+		},
+		{
+			"name": "api.no-network-reported",
+			"passed": true,
+			"detail": "status=0 error=No response from Open-Meteo. Check the network connection and try again."
+		},
+		{
+			"name": "weather.known-good-seeded",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "weather.no-network-reported",
+			"passed": true,
+			"detail": "error=No response from Open-Meteo. Check the network connection and try again."
+		},
+		{
+			"name": "weather.no-network-stored-as-error",
+			"passed": true,
+			"detail": "error rows=1"
+		},
+		{
+			"name": "weather.last-good-kept",
+			"passed": true,
+			"detail": "latest=2026-01-01T00:00:00"
+		},
+		{
+			"name": "weather.checked-at-unchanged",
+			"passed": true,
+			"detail": "checkedAt is still empty"
+		},
+		{
+			"name": "weather.bad-project-saved",
+			"passed": true,
+			"detail": ""
+		},
+		{
+			"name": "weather.http-400-reported",
+			"passed": true,
+			"detail": "error=Open-Meteo answered with HTTP 400; no forecast was stored."
+		},
+		{
+			"name": "weather.http-400-stored",
+			"passed": true,
+			"detail": "stored=Open-Meteo answered with HTTP 400; no forecast was stored."
+		},
+		{
+			"name": "all.no-open-transaction",
+			"passed": true,
+			"detail": ""
+		}
+	]
+}

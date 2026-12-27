@@ -18,7 +18,7 @@ demonstration, not a production system. See [docs/limitations.md](docs/limitatio
 - **Evidence index**: [docs/evidence/README.md](docs/evidence/README.md), with the gate results, runtime screenshots and the attempts that failed.
 - **Documentation**: [architecture](docs/architecture.md) · [user guide](docs/user-guide.md) · [external APIs](docs/external-apis.md) · [limitations](docs/limitations.md) · [assets and provenance](docs/assets.md) · [trial card and notes](TRIAL-NOTES.md).
 
-## Verification (tested source: commit `bfc1c1a`)
+## Verification (tested source: commit `5207731`)
 
 | Gate | Method | Result |
 |---|---|---|
@@ -26,11 +26,11 @@ demonstration, not a production system. See [docs/limitations.md](docs/limitatio
 | Acceptance, fresh data | `TEST_Run` (45 checks) | 45 of 45 passed |
 | Close and reopen | `TEST_Run` on the same data file, second process | 5 of 5 passed |
 | Printed documents | `TEST_PDF` | passport and summary written, one A4 page each |
-| Live external request | `TEST_Weather`: one real Open-Meteo request | 7 days, 3 dry days, stored with URL and time |
+| Failure paths | `TEST_Failures`: rollbacks after partial writes, transaction Catch branches, seed rollback, HTTP 400 and no network | 45 of 45 passed (run twice) |
+| Live external request | `TEST_Weather`: one real Open-Meteo request | 7 days, 2 dry days, stored with URL and time |
 | First window and states | real 4D GUI, window captured by process id | five windows captured with their data |
 
-Not tested: GUI clicks, Windows, other 4D builds, concurrent users, printing on paper. Details in
-[docs/evidence/README.md](docs/evidence/README.md) and [docs/limitations.md](docs/limitations.md).
+Not tested: no test presses a button, uses a menu item or changes a list selection; the On Startup method never ran (every gate used `--skip-onstartup`); startup variants; concurrency; other 4D builds and Windows; the 4dlsp validator; printing on paper. The failure paths that now have tests are listed in [docs/evidence/README.md](docs/evidence/README.md); the rest are in [docs/limitations.md](docs/limitations.md).
 
 ## What it does
 
@@ -60,6 +60,7 @@ cat "$RUN/compile.json"
 "$TOOL4D" --project "$RUN/Project/ReMatter.4DProject" --startup-method=TEST_Run --data "$RUN/Data/AcceptanceTest.4DD" --create-data --skip-onstartup
 "$TOOL4D" --project "$RUN/Project/ReMatter.4DProject" --startup-method=TEST_Run --data "$RUN/Data/AcceptanceTest.4DD" --create-data --skip-onstartup --user-param=reopen
 "$TOOL4D" --project "$RUN/Project/ReMatter.4DProject" --startup-method=TEST_PDF --data "$RUN/Data/PdfTest.4DD" --create-data --skip-onstartup
+"$TOOL4D" --project "$RUN/Project/ReMatter.4DProject" --startup-method=TEST_Failures --data "$RUN/Data/FailureTest.4DD" --create-data --skip-onstartup
 "$TOOL4D" --project "$RUN/Project/ReMatter.4DProject" --startup-method=TEST_Weather --data "$RUN/Data/WeatherTest.4DD" --create-data --skip-onstartup
 ls "$RUN/output"
 ```
@@ -76,6 +77,7 @@ To build the site: `cd site && npm install && npm run build`. The static pages a
 |---|---|---|---|---|
 | 1. OpenRouter tools check | about 08:28 (session folder time) | before 08:39 | not timed exactly | Tools confirmed (18 `mcp__openrouter__*`), no images generated. |
 | 2. Assignment, site and this README | 08:39:12 | 09:31:48 (README commit) | 52 minutes | Skills read, 4D project built, gates run, evidence and site produced. |
+| 3. Follow-up: failure-path tests and corrected documents (requested by a peer session) | 10:48:27 | see the documentation commit | about 11 minutes | Test seams and `TEST_Failures` committed as `5207731`; the gates re-run on it; documents and evidence corrected. Local commits only. |
 
 Tokens, as recorded from the session tools:
 
@@ -100,12 +102,10 @@ Image generation: three OpenRouter calls (`recraft/recraft-v4.1`, USD 0.035 each
 | `BRIEF.md`, `INSTRUCTIONS.md` | The business brief and the challenge instructions. |
 | `TRIAL-NOTES.md` | Trial card, results, attempts and skill feedback. |
 
-Commits: `17f6311` project baseline and trial card, `bfc1c1a` tested application, evidence, documentation and site,
-the README and site commit, and `a0a866a` (GitHub Pages workflow). All are on `origin/main`.
-
+Commits: `17f6311` project baseline and trial card, `bfc1c1a` tested application, evidence, documentation and site, `a0a866a` GitHub Pages workflow, `bc06166` links and public address, `5207731` failure-path tests (the tested source), and the documentation commit after it. Up to `bc06166` they are on `origin/main`; the last two are local.
 ## Notes
 
-- **Git**: `main` is pushed to `origin` (https://github.com/miyako/4d-demo-rematter-ai, public). The Pages workflow commit is `a0a866a`.
+- **Git**: commits up to `bc06166` are on `origin/main` (https://github.com/miyako/4d-demo-rematter-ai, public). The failure-path commit `5207731` and the documentation commit after it are local and not pushed.
 - **Publishing**: the featured site is public on GitHub Pages and also exists as a private artifact (owner only).
 - **AI-generated images**: the hero, brochure cover and material tiles come from OpenRouter (`recraft/recraft-v4.1`). They contain no text and no logos.
 - **Data**: all business data is synthetic. Emission factors are labelled placeholders. Weather data comes from Open-Meteo.com, whose terms apply.

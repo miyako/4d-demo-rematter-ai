@@ -100,6 +100,11 @@ Seeding: `SeedService.ensure()` writes the demonstration data in one transaction
 Concurrency limits (see `limitations.md`): locks protect one lot or reservation at a time. There is no
 user management, and the multi-user behaviour has not been stress-tested.
 
+Test seams: `ReservationService`, `PassportService` and `SeedService` have a `faultPoint` property, and
+`OpenMeteoClient` and `WeatherService` have a `baseURL` property. The application never sets them; the defaults
+(`""` and the public API) keep the behaviour unchanged. Only `TEST_Failures` sets them, and every check then
+confirms that no partial write remains and that no transaction stays open.
+
 ## 5. Layers and code map
 
 | Layer | Location | Role |
@@ -179,6 +184,7 @@ project only when the call succeeded. See [external-apis.md](external-apis.md).
 | 3. PDF documents | `TEST_PDF` writes the passport and the summary | `docs/samples/*.pdf` |
 | 4. Live external request | `TEST_Weather` makes one real Open-Meteo request | `docs/evidence/final-weather-live.json` |
 | 5. First window and states | Real GUI 4D, PID-scoped `screencapture` | `docs/evidence/runtime-*.png` |
+| 6. Failure paths | `TEST_Failures` on its own empty data file: injected failures through the `faultPoint` seam, rollbacks, seed rollback, missing records, HTTP 400, no network | `docs/evidence/final-failures.json` |
 
 Every headless gate runs in a disposable copy of the project under `/private/tmp` with its own data file,
 so the repository never holds runtime data.

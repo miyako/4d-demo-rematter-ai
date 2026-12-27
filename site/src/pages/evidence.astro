@@ -1,22 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
 const base = import.meta.env.BASE_URL;
+const gh = 'https://github.com/miyako/4d-demo-rematter-ai/blob/main/';
 ---
-<Base search="Evidence page for ReMatter: compile, acceptance, close-and-reopen, live forecast and printed-document gates with their results, the runtime windows checked, what was not tested, and the build's work-time and token log. Also called a test report or verification summary." title="Evidence" current="evidence">
+<Base search="Evidence page for ReMatter: compile, acceptance, close-and-reopen, failure-path, live forecast and printed-document gates with their results, the runtime windows checked, what was not tested, and the build's work-time and token log. Also called a test report or verification summary." title="Evidence" current="evidence">
   <section>
     <div class="wrap">
       <p class="eyebrow">What was run</p>
       <h1>Evidence behind the claims</h1>
-      <p class="lead">Each gate below was executed with the real 4D runtime or with the real service it names. Results are copied from the files in the repository (<code>docs/evidence/</code>).</p>
+      <p class="lead">Each gate below was executed with the real 4D runtime or with the real service it names, on the tested source <code>5207731</code>. Every headless gate ran with <code>--skip-onstartup</code>. Results are copied from the files in <code>docs/evidence/</code>.</p>
       <table>
         <thead><tr><th>Gate</th><th>How it was run</th><th>Result</th><th>File</th></tr></thead>
         <tbody>
-          <tr><td>Compile</td><td>tool4d, <code>Compile project</code> for two targets</td><td>0 errors, 0 warnings</td><td><a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/docs/evidence/final-compile.json"><code>docs/evidence/final-compile.json</code></a></td></tr>
-          <tr><td>Acceptance, fresh data</td><td>tool4d, <code>TEST_Run</code> on a new data file</td><td>45 of 45 checks passed</td><td><a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/docs/evidence/final-acceptance-fresh.json"><code>docs/evidence/final-acceptance-fresh.json</code></a></td></tr>
-          <tr><td>Close and reopen</td><td>Second process on the same data file</td><td>5 of 5 checks passed</td><td><a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/docs/evidence/final-acceptance-reopen.json"><code>docs/evidence/final-acceptance-reopen.json</code></a></td></tr>
-          <tr><td>Live forecast</td><td>One request to Open-Meteo from the runtime</td><td>7 days, 3 dry days, stored with provenance</td><td><a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/docs/evidence/final-weather-live.json"><code>docs/evidence/final-weather-live.json</code></a></td></tr>
-          <tr><td>Printed documents</td><td>tool4d, <code>TEST_PDF</code></td><td>Passport and summary written, one A4 page each</td><td><a href="https://github.com/miyako/4d-demo-rematter-ai/blob/main/docs/samples/passport-MP-2026-000001.pdf"><code>docs/samples/passport-MP-2026-000001.pdf</code></a></td></tr>
-          <tr><td>First window and states</td><td>Real 4D GUI, window captured by process id</td><td>Workspace, reservation, dashboard, tutorial, preferences</td><td><a href={`${base}screenshots/runtime-workspace.png`}>runtime-workspace.png</a></td></tr>
+          <tr><td>Compile</td><td>tool4d, <code>Compile project</code> for two targets</td><td>0 errors, 0 warnings</td><td><a href={gh + 'docs/evidence/final-compile.json'}><code>final-compile.json</code></a></td></tr>
+          <tr><td>Acceptance, fresh data</td><td>tool4d, <code>TEST_Run</code> on a new data file</td><td>45 of 45 checks passed</td><td><a href={gh + 'docs/evidence/final-acceptance-fresh.json'}><code>final-acceptance-fresh.json</code></a></td></tr>
+          <tr><td>Close and reopen</td><td>Second process on the same data file</td><td>5 of 5 checks passed</td><td><a href={gh + 'docs/evidence/final-acceptance-reopen.json'}><code>final-acceptance-reopen.json</code></a></td></tr>
+          <tr><td>Failure paths</td><td>tool4d, <code>TEST_Failures</code> on its own data file; failures injected through a test-only seam</td><td>45 of 45 checks passed (run twice): rollbacks, Catch branches, seed rollback, HTTP 400, no network</td><td><a href={gh + 'docs/evidence/final-failures.json'}><code>final-failures.json</code></a></td></tr>
+          <tr><td>Printed documents</td><td>tool4d, <code>TEST_PDF</code></td><td>Passport and summary written, one A4 page each</td><td><a href={gh + 'docs/samples/passport-MP-2026-000001.pdf'}>passport sample</a></td></tr>
+          <tr><td>Live forecast</td><td>One request to Open-Meteo from the runtime</td><td>7 days, 2 dry days, stored with provenance</td><td><a href={gh + 'docs/evidence/final-weather-live.json'}><code>final-weather-live.json</code></a></td></tr>
+          <tr><td>First window and states</td><td>Real 4D GUI, window captured by process id</td><td>Workspace, reservation, dashboard, tutorial, preferences (opening state)</td><td><a href={`${base}screenshots/runtime-workspace.png`}>runtime-workspace.png</a></td></tr>
         </tbody>
       </table>
     </div>
@@ -27,9 +29,13 @@ const base = import.meta.env.BASE_URL;
       <h2>Not tested</h2>
       <div class="note">
         <ul style="margin:0;padding-left:20px">
-          <li>No button was pressed in the GUI. Synthetic clicks were not used, because the desktop was shared.</li>
+          <li>No test presses a button, uses a menu item or changes a list selection. The GUI captures show the opening state of five windows only.</li>
+          <li>The On Startup database method never ran: every gate used <code>--skip-onstartup</code>.</li>
+          <li>Startup variants: the Dashboard as landing page, and the seed-failure and damaged-preferences messages shown in a window.</li>
+          <li>Lock conflicts between users, concurrency, and data volume beyond the demo seed.</li>
+          <li>Failed weather-snapshot saves, failed print jobs, and the Catch branch inside the forecast client.</li>
           <li>Only 4D 21.3 LTS build 100719 on macOS was used. Windows and other builds were not tested.</li>
-          <li>Concurrent users were not stress-tested.</li>
+          <li>The 4dlsp validator was not run; the real compile was the syntax check.</li>
           <li>The printed PDFs were not printed on paper.</li>
           <li>No external review (user or 4D developer) has taken place yet.</li>
         </ul>
