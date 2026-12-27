@@ -37,6 +37,7 @@ Resources/*.lproj/syntax*.json
 /site/node_modules/
 /site/dist/
 /site/.astro/
+/site/_pages/
 
 # Local scratch: 4D runtime captures taken from disposable copies
 /evidence-scratch/
