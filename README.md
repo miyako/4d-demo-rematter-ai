@@ -77,7 +77,7 @@ To build the site: `cd site && npm install && npm run build`. The static pages a
 |---|---|---|---|---|
 | 1. OpenRouter tools check | about 08:28 (session folder time) | before 08:39 | not timed exactly | Tools confirmed (18 `mcp__openrouter__*`), no images generated. |
 | 2. Assignment, site and this README | 08:39:12 | 09:31:48 (README commit) | 52 minutes | Skills read, 4D project built, gates run, evidence and site produced. |
-| 3. Follow-up: failure-path tests and corrected documents (requested by a peer session) | 10:48:27 | see the documentation commit | about 11 minutes | Test seams and `TEST_Failures` committed as `5207731`; the gates re-run on it; documents and evidence corrected. Local commits only. |
+| 3. Follow-up: failure-path tests and corrected documents (requested by a peer session) | 10:48:27 | see the documentation commit | about 11 minutes | Test seams and `TEST_Failures` committed as `5207731`; the gates re-run on it; documents and evidence corrected. Pushed to origin/main on 11:01 JST with the user's approval. |
 
 Tokens, as recorded from the session tools:
 
@@ -102,10 +102,10 @@ Image generation: three OpenRouter calls (`recraft/recraft-v4.1`, USD 0.035 each
 | `BRIEF.md`, `INSTRUCTIONS.md` | The business brief and the challenge instructions. |
 | `TRIAL-NOTES.md` | Trial card, results, attempts and skill feedback. |
 
-Commits: `17f6311` project baseline and trial card, `bfc1c1a` tested application, evidence, documentation and site, `a0a866a` GitHub Pages workflow, `bc06166` links and public address, `5207731` failure-path tests (the tested source), and the documentation commit after it. Up to `bc06166` they are on `origin/main`; the last two are local.
+Commits: `17f6311` project baseline and trial card, `bfc1c1a` tested application, evidence, documentation and site, `a0a866a` GitHub Pages workflow, `bc06166` links and public address, `5207731` failure-path tests (the tested source), and the documentation commit after it. All are on `origin/main` (up to `840f411`).
 ## Notes
 
-- **Git**: commits up to `bc06166` are on `origin/main` (https://github.com/miyako/4d-demo-rematter-ai, public). The failure-path commit `5207731` and the documentation commit after it are local and not pushed.
+- **Git**: commits up to `840f411` are on `origin/main` (https://github.com/miyako/4d-demo-rematter-ai, public). The failure-path commit `5207731` and the documentation commit `840f411` were pushed with the user's approval at 11:01 JST.
 - **Publishing**: the featured site is public on GitHub Pages and also exists as a private artifact (owner only).
 - **AI-generated images**: the hero, brochure cover and material tiles come from OpenRouter (`recraft/recraft-v4.1`). They contain no text and no logos.
 - **Data**: all business data is synthetic. Emission factors are labelled placeholders. Weather data comes from Open-Meteo.com, whose terms apply.

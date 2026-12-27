@@ -94,7 +94,7 @@ These are evidence-linked proposals. They were not applied, as the skill rules r
 - Request 2 started at 08:39:12 JST; the tested source was committed at 09:27 JST; the artifact was created at about
   09:30 JST; the site was pushed to GitHub Pages at about 09:38 JST.
 - Follow-up (failure-path tests, corrected documents, requested by a peer session): started 10:48:27 JST; the
-  tested source `5207731` was committed at 10:52 JST; the documentation commit followed. Local commits only.
+  tested source `5207731` was committed at 10:52 JST; the documentation commit `840f411` followed. Both were pushed to origin/main at 11:01 JST with the user's approval.
 - Context window in use at 09:31 JST: 743,259 of 1,000,000 tokens (74%), from the session usage tool.
 - Harness counter: 15,000,000 at session start, 14,505,119 at about 09:11 JST.
 
